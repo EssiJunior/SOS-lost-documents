@@ -1,0 +1,134 @@
+/*
+ * Retro pill button: two colour layers grow out from the centre on hover
+ * (same behaviour as the reference footer's buttons). Colours come from
+ * --retro-* custom properties so each usage can theme it.
+ * Classes prefixed "sos-retro" (plain global CSS, see CLAUDE.md).
+ */
+
+.sos-retro {
+  --retro-color: var(--tint);
+  --retro-hover-color: var(--primary);
+  --retro-background: transparent;
+  --retro-border: var(--tint);
+  --retro-border-width: 0em;
+  --retro-between: #86c9a7;
+  --retro-hover-background: #7fb3e0;
+  --retro-focus: var(--tint);
+  --retro-radius: 2.5em;
+  --retro-padding: 0.75em 1em;
+  --retro-ease-click: cubic-bezier(0.4, 0, 0.2, 1);
+  --retro-ease-hover: cubic-bezier(0.19, 0.69, 0.33, 1.33);
+  --retro-ease-swift-out: cubic-bezier(0.19, 0.69, 0.33, 1);
+  --retro-ease-soft-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --retro-ease-focus: cubic-bezier(0.32, 0.72, 0, 1);
+
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  place-items: center;
+  padding: 0;
+  color: var(--retro-color);
+  text-decoration: none;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.15s var(--retro-ease-soft-out),
+    scale 0.15s var(--retro-ease-click);
+}
+
+/* Focus ring drawn outside the pill. */
+.sos-retro::after {
+  content: "";
+  position: absolute;
+  inset: -0.125em;
+  z-index: 1;
+  display: block;
+  border-radius: var(--retro-radius);
+  pointer-events: none;
+  transition: box-shadow 0.3s var(--retro-ease-focus);
+}
+
+.sos-retro:focus-visible::after {
+  box-shadow: 0 0 0 0.125em var(--retro-focus);
+}
+
+.sos-retro:active {
+  scale: 0.955 0.925;
+}
+
+.sos-retro__bg,
+.sos-retro__fill,
+.sos-retro__text {
+  grid-area: 1 / 1;
+}
+
+.sos-retro__bg {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  border: var(--retro-border-width) solid var(--retro-border);
+  border-radius: var(--retro-radius);
+  background-color: var(--retro-background);
+}
+
+.sos-retro__fill {
+  width: calc(100% + 0.25em);
+  height: calc(100% + 0.25em);
+  border-radius: var(--retro-radius);
+  opacity: 0;
+  clip-path: inset(1.25em round var(--retro-radius));
+  will-change: transform, clip-path;
+}
+
+.sos-retro__fill--first {
+  z-index: 1;
+  background-color: var(--retro-between);
+  transition:
+    clip-path 0.35s var(--retro-ease-hover),
+    opacity 0s var(--retro-ease-soft-out);
+}
+
+.sos-retro__fill--second {
+  z-index: 2;
+  background-color: var(--retro-hover-background);
+  transition:
+    clip-path 0.35s 50ms var(--retro-ease-hover),
+    opacity 0.1s 0.1s var(--retro-ease-soft-out);
+}
+
+.sos-retro__text {
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  width: 100%;
+  height: 100%;
+  padding: var(--retro-padding);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sos-retro:is(:hover, :focus-visible) {
+    color: var(--retro-hover-color);
+    transition:
+      color 0.15s 0.2s var(--retro-ease-soft-out),
+      scale 0.15s var(--retro-ease-click);
+  }
+
+  .sos-retro:is(:hover, :focus-visible) .sos-retro__fill {
+    opacity: 1;
+    clip-path: inset(0.125em round var(--retro-radius));
+  }
+
+  .sos-retro:is(:hover, :focus-visible) .sos-retro__fill--first {
+    transition:
+      clip-path 0.3s 50ms var(--retro-ease-swift-out),
+      opacity 0.1s 50ms var(--retro-ease-soft-out);
+  }
+
+  .sos-retro:is(:hover, :focus-visible) .sos-retro__fill--second {
+    transition:
+      clip-path 0.375s 0.2s var(--retro-ease-hover),
+      opacity 0.1s 0.2s var(--retro-ease-soft-out);
+  }
+}

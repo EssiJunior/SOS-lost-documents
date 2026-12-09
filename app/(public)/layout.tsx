@@ -1,5 +1,5 @@
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteFooter } from "@/components/layout/footer/SiteFooter";
 
 /** Shared shell for all public pages (landing, services, about, contact). */
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
