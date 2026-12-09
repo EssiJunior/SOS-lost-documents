@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SettingsForm } from "@/components/admin/settings-form";
+import { SettingsForm } from "@/components/admin/SettingsForm";
 
 export const metadata: Metadata = { title: "Paramètres" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Paramètres" };
 export default function SettingsPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Paramètres</h1>
+      <h1 className="text-secondary dark:text-primary">Paramètres</h1>
       <SettingsForm />
     </>
   );

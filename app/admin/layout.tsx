@@ -1,5 +1,5 @@
-import { AdminSidebar } from "@/components/layout/admin-sidebar";
-import { AdminTopbar } from "@/components/layout/admin-topbar";
+import { AdminSidebar } from "@/components/layout/AdminSidebar";
+import { AdminTopbar } from "@/components/layout/AdminTopbar";
 
 /**
  * Admin dashboard shell (sidebar + top bar).

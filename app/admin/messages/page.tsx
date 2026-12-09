@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MessagesTable } from "@/components/admin/messages-table";
+import { MessagesTable } from "@/components/admin/MessagesTable";
 
 export const metadata: Metadata = { title: "Messages" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Messages" };
 export default function MessagesPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Messages</h1>
+      <h1 className="text-secondary dark:text-primary">Messages</h1>
       <MessagesTable />
     </>
   );

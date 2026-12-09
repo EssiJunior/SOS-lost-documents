@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ServiceTabs } from "@/components/declarations/service-tabs";
-import { PrivacyNotice } from "@/components/declarations/privacy-notice";
-import { LostDeclarationForm } from "@/components/declarations/lost-declaration-form";
-import { FoundDeclarationForm } from "@/components/declarations/found-declaration-form";
-import { TrackDeclaration } from "@/components/declarations/track-declaration";
-import { DeclarationReceipt } from "@/components/declarations/declaration-receipt";
+import { ServiceTabs } from "@/components/declarations/ServiceTabs";
+import { PrivacyNotice } from "@/components/declarations/PrivacyNotice";
+import { LostDeclarationForm } from "@/components/declarations/LostDeclarationForm";
+import { FoundDeclarationForm } from "@/components/declarations/FoundDeclarationForm";
+import { TrackDeclaration } from "@/components/declarations/TrackDeclaration";
+import { DeclarationReceipt } from "@/components/declarations/DeclarationReceipt";
 
 export const metadata: Metadata = { title: "Déclarer / Rechercher" };
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Déclarer / Rechercher" };
 export default function ServicesPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Déclarer / Rechercher</h1>
+      <h1 className="text-secondary dark:text-primary">Déclarer / Rechercher</h1>
       <ServiceTabs />
       <PrivacyNotice />
       <LostDeclarationForm />

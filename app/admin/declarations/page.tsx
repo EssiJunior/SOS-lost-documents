@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DeclarationsTable } from "@/components/admin/declarations-table";
+import { DeclarationsTable } from "@/components/admin/DeclarationsTable";
 
 export const metadata: Metadata = { title: "Déclarations" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Déclarations" };
 export default function DeclarationsPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Déclarations</h1>
+      <h1 className="text-secondary dark:text-primary">Déclarations</h1>
       <DeclarationsTable />
     </>
   );

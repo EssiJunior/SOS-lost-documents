@@ -1,17 +1,20 @@
-import { Hero } from "@/components/landing/hero";
-import { QuickActions } from "@/components/landing/quick-actions";
-import { HowItWorks } from "@/components/landing/how-it-works";
-import { StatsStrip } from "@/components/landing/stats-strip";
-import { DocumentTypesSection } from "@/components/landing/document-types";
-import { TrustPrivacy } from "@/components/landing/trust-privacy";
-import { Faq } from "@/components/landing/faq";
-import { CtaBanner } from "@/components/landing/cta-banner";
+import { Hero } from "@/components/landing/Hero";
+import { QuickActions } from "@/components/landing/QuickActions";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { StatsStrip } from "@/components/landing/StatsStrip";
+import { DocumentTypesSection } from "@/components/landing/DocumentTypesSection";
+import { TrustPrivacy } from "@/components/landing/TrustPrivacy";
+import { Faq } from "@/components/landing/Faq";
+import { CtaBanner } from "@/components/landing/CtaBanner";
+import { NotificationDemo } from "@/components/ui/notifications/NotificationDemo";
 
 /** Landing page: presents the service and routes users to each functionality. */
 export default function HomePage() {
   return (
     <>
       <Hero />
+      {/* TEMPORARY: notification preview, remove with NotificationDemo.tsx */}
+      <NotificationDemo />
       <QuickActions />
       <HowItWorks />
       <StatsStrip />

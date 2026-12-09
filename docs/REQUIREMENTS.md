@@ -7,6 +7,7 @@ production web app must add.
 ## 1. Purpose
 
 A platform where:
+
 - a person who **lost** an identity document declares the loss;
 - a person who **found** a document declares it;
 - the system **matches** lost and found declarations automatically;

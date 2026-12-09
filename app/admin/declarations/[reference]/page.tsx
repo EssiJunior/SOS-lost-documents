@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DeclarationDetail } from "@/components/admin/declaration-detail";
+import { DeclarationDetail } from "@/components/admin/DeclarationDetail";
 
 export const metadata: Metadata = { title: "Détail du dossier" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Détail du dossier" };
 export default function DeclarationDetailPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Détail du dossier</h1>
+      <h1 className="text-secondary dark:text-primary">Détail du dossier</h1>
       <DeclarationDetail />
     </>
   );

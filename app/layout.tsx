@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Arvo, Geist_Mono, Lato } from "next/font/google";
+import { NotificationProvider } from "@/components/ui/notifications";
 import { SITE } from "@/lib/constants/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/** Headings h1–h6. Arvo only exists in 400 and 700. */
+const arvo = Arvo({
+  variable: "--font-arvo",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+/** Body text. Weights match the type scale in globals.css. */
+const lato = Lato({
+  variable: "--font-lato",
+  weight: ["300", "400", "700", "900"],
   subsets: ["latin"],
 });
 
@@ -22,9 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${arvo.variable} ${lato.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NotificationProvider>{children}</NotificationProvider>
+      </body>
     </html>
   );
 }

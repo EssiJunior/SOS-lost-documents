@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { UsersTable } from "@/components/admin/users-table";
+import { UsersTable } from "@/components/admin/UsersTable";
 
 export const metadata: Metadata = { title: "Utilisateurs" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Utilisateurs" };
 export default function UsersPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Utilisateurs</h1>
+      <h1 className="text-secondary dark:text-primary">Utilisateurs</h1>
       <UsersTable />
     </>
   );

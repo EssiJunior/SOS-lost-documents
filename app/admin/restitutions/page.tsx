@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RestitutionsTable } from "@/components/admin/restitutions-table";
+import { RestitutionsTable } from "@/components/admin/RestitutionsTable";
 
 export const metadata: Metadata = { title: "Restitutions" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Restitutions" };
 export default function RestitutionsPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Restitutions</h1>
+      <h1 className="text-secondary dark:text-primary">Restitutions</h1>
       <RestitutionsTable />
     </>
   );

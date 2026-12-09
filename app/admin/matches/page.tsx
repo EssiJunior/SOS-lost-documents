@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MatchCard } from "@/components/admin/match-card";
+import { MatchCard } from "@/components/admin/MatchCard";
 
 export const metadata: Metadata = { title: "Rapprochements" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Rapprochements" };
 export default function MatchesPage() {
   return (
     <>
-      <h1 className="text-2xl font-semibold text-brand">Rapprochements</h1>
+      <h1 className="text-secondary dark:text-primary">Rapprochements</h1>
       <MatchCard />
     </>
   );

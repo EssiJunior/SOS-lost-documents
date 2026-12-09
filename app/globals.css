@@ -1,30 +1,240 @@
 @import "tailwindcss";
 
-/* Brand tokens taken from the owner's prototype. Usage: bg-brand, text-brand-accent… */
+/* Fonts are loaded by next/font in app/layout.tsx, which sets these variables
+   on <html>: --font-arvo (h1–h6), --font-lato (body text) and
+   --font-geist-mono (code). */
+
 :root {
-  --background: #f3f6fa;
-  --foreground: #1e293b;
-  --brand: #123d70;
-  --brand-accent: #1e6091;
-  --brand-light: #eef5fb;
-  --success: #176b45;
-  --muted: #5d6875;
+  /* ── Colors ──────────────────────────────────────── */
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* ── Type scale ──────────────────────────────────── */
+  /* Headings use Arvo, which only has 400 and 700, so heading weights are one
+     of those. Body text uses Lato (loaded at 300, 400, 700 and 900). */
+  --h1-size: clamp(2.317rem, calc(1.83rem + 2.437vw), 3.962rem);
+  --h1-weight: 700;
+  --h1-line-height: 1.42;
+  --h1-letter-spacing: 0.008em;
+
+  --h2-size: clamp(1.656rem, calc(1.469rem + 0.931vw), 2.284rem);
+  --h2-weight: 700;
+  --h2-line-height: 1.47;
+  --h2-letter-spacing: 0.016em;
+
+  --h3-size: clamp(1.522rem, calc(1.383rem + 0.694vw), 1.991rem);
+  --h3-weight: 700;
+  --h3-line-height: 1.47;
+  --h3-letter-spacing: 0.016em;
+
+  --h4-size: clamp(1.399rem, calc(1.3rem + 0.496vw), 1.734rem);
+  --h4-weight: 700;
+  --h4-line-height: 1.47;
+  --h4-letter-spacing: 0.016em;
+
+  --h5-size: clamp(1.287rem, calc(1.22rem + 0.333vw), 1.511rem);
+  --h5-weight: 400;
+  --h5-line-height: 1.52;
+  --h5-letter-spacing: 0.02em;
+
+  --h6-size: clamp(1.183rem, calc(1.143rem + 0.199vw), 1.317rem);
+  --h6-weight: 400;
+  --h6-line-height: 1.52;
+  --h6-letter-spacing: 0.02em;
+
+  --body-xl-size: clamp(1.088rem, calc(1.07rem + 0.089vw), 1.148rem);
+  --body-xl-weight: 400;
+  --body-xl-line-height: 1.52;
+  --body-xl-letter-spacing: 0.024em;
+
+  --body-size: 1rem;
+  --body-weight: 400;
+  --body-line-height: 1.52;
+  --body-letter-spacing: 0.024em;
+
+  --body-sm-size: clamp(0.871rem, calc(0.934rem - 0.071vw), 0.919rem);
+  --body-sm-weight: 400;
+  --body-sm-line-height: 1.57;
+  --body-sm-letter-spacing: 0.024em;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* `inline` because these tokens point at variables set at runtime (next/font
+   and :root), so Tailwind must emit var() references, not resolved values. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand: var(--brand);
-  --color-brand-accent: var(--brand-accent);
-  --color-brand-light: var(--brand-light);
-  --color-success: var(--success);
-  --color-muted: var(--muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* ── Brand colors ───────────────────────────────── */
+  /* Usable as bg-primary, text-secondary, border-primary, etc.
+     Text contrast: primary is too light for body text on white (3.9:1) but fine
+     on the dark background (5.1:1); secondary is the reverse (7.1:1 on white,
+     2.8:1 on dark). For text, pair them as "text-secondary dark:text-primary". */
+  --color-primary: #eb4245;
+  --color-secondary: #a32e19;
+
+  --font-heading: var(--font-arvo), Georgia, serif;
+  --font-sans: var(--font-lato), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+/* ── Base ─────────────────────────────────────────── */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--body-size);
+    font-weight: var(--body-weight);
+    line-height: var(--body-line-height);
+    letter-spacing: var(--body-letter-spacing);
+  }
+
+  h1 {
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: var(--h1-line-height);
+    letter-spacing: var(--h1-letter-spacing);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  h2 {
+    font-size: var(--h2-size);
+    font-weight: var(--h2-weight);
+    line-height: var(--h2-line-height);
+    letter-spacing: var(--h2-letter-spacing);
+  }
+
+  h3 {
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+    line-height: var(--h3-line-height);
+    letter-spacing: var(--h3-letter-spacing);
+  }
+
+  h4 {
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    line-height: var(--h4-line-height);
+    letter-spacing: var(--h4-letter-spacing);
+  }
+
+  h5 {
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+    line-height: var(--h5-line-height);
+    letter-spacing: var(--h5-letter-spacing);
+  }
+
+  h6 {
+    font-size: var(--h6-size);
+    font-weight: var(--h6-weight);
+    line-height: var(--h6-line-height);
+    letter-spacing: var(--h6-letter-spacing);
+  }
+}
+
+/* ── Notifications (components/ui/notifications) ── */
+/* Glassmorphism: see-through cards with a strong backdrop blur, a bright
+   border and a sheen, floating over soft brand-coloured lights (the
+   "aurora" behind the stack). Glass is only visible when something sits
+   behind it; the aurora makes sure it always has colour to blur, even on
+   a plain page. Change --glass-glow-* to change the colour of the light. */
+:root {
+  --glass-fill: rgb(255 255 255 / 0.24);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.12) 55%, rgb(255 255 255 / 0.04) 100%);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-hi: rgb(255 255 255 / 0.95);
+  --glass-lo: rgb(255 255 255 / 0.35);
+  --glass-shadow: 0 10px 30px rgb(60 20 20 / 0.14);
+  --glass-text: #000;
+  --glass-glow-1: rgb(235 66 69 / 0.75); /* primary */
+  --glass-glow-2: rgb(255 159 122 / 0.8); /* coral */
+  --glass-glow-3: rgb(255 205 120 / 0.7); /* warm amber */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-fill: rgb(255 255 255 / 0.1);
+    --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.02) 100%);
+    --glass-border: rgb(255 255 255 / 0.18);
+    --glass-hi: rgb(255 255 255 / 0.4);
+    --glass-lo: rgb(255 255 255 / 0.08);
+    --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    --glass-text: #fff;
+    --glass-glow-1: rgb(235 66 69 / 0.55);
+    --glass-glow-2: rgb(163 46 25 / 0.7);
+    --glass-glow-3: rgb(255 140 90 / 0.35);
+  }
+}
+
+@utility notification-glass {
+  color: var(--glass-text);
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow:
+    inset 1px 1px 1.5px var(--glass-hi),
+    inset -1px -1px 1.5px var(--glass-lo),
+    var(--glass-shadow);
+}
+
+/* The "more" tab peeking under the stack. */
+@utility notification-glass-tab {
+  background: var(--glass-sheen), var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-top: none;
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--glass-sheen), var(--glass-border);
+  }
+}
+
+@keyframes notification-aurora {
+  to {
+    transform: translate(18px, -14px) scale(1.15);
+  }
+}
+
+/* Coloured lights floating behind the cards (see NotificationProvider.tsx). */
+@utility notification-aurora-light {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  animation: notification-aurora 9s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@theme {
+  /* New card slides in from the right (≈ GSAP power2.out, 0.4s). */
+  --animate-notification-in: notification-in 400ms cubic-bezier(0.33, 1, 0.68, 1) both;
+
+  @keyframes notification-in {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LoginForm } from "@/components/auth/login-form";
+import { LoginForm } from "@/components/auth/LoginForm";
 
 export const metadata: Metadata = { title: "Connexion administrateur" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Connexion administrateur" };
 export default function LoginPage() {
   return (
     <>
-      <h1 className="mb-4 text-xl font-semibold text-brand">Espace administrateur</h1>
+      <h1 className="mb-4 text-secondary dark:text-primary">Espace administrateur</h1>
       <LoginForm />
     </>
   );

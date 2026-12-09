@@ -24,9 +24,11 @@ Middleware is called `proxy.ts` in Next 16. Bundled docs: `node_modules/next/dis
 ## Conventions
 
 - UI text is in French; code, identifiers and route segments are in English.
+- Component files are PascalCase and named after the component they export (`SiteHeader.tsx` exports `SiteHeader`). Folders, route files (`page.tsx`, `layout.tsx`) and non-component modules (`lib/*`, `types.ts`, `index.ts`) stay lowercase or kebab-case.
 - Server Components by default. Add `"use client"` only for interactive components (forms, tabs).
-- Brand colours are Tailwind tokens in `app/globals.css`: `brand`, `brand-accent`, `brand-light`, `success`, `muted`.
-- Stubs throw `Not implemented` or render `<Placeholder>`. Delete `components/ui/placeholder.tsx` once nothing uses it.
+- Brand colors are Tailwind tokens in `app/globals.css`: `primary` (#eb4245) and `secondary` (#a32e19). For text use `text-secondary dark:text-primary` (contrast). Headings (h1–h6) use Arvo; body text uses Lato. Headings get their size and weight from the base type scale, so don't add size or weight classes to them.
+- User feedback (success, errors, match alerts) goes through `useNotifications().notify()` from `components/ui/notifications`, not `alert()` or inline banners. Animation keyframes live in the `@theme` block at the end of `globals.css`.
+- Stubs throw `Not implemented` or render `<Placeholder>`. Delete `components/ui/Placeholder.tsx` once nothing uses it.
 - Escape apostrophes in JSX text (`&apos;`), or ESLint fails.
 
 ## Commands
