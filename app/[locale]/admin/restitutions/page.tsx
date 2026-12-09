@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Restitutions" };
 export default function RestitutionsPage() {
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Restitutions</h1>
+      <h1 className="text-ink">Restitutions</h1>
       <RestitutionsTable />
     </>
   );

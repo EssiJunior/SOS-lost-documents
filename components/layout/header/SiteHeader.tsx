@@ -6,8 +6,9 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { HEADER_NAV } from "@/lib/constants/site";
 import { ButtonLink } from "@/components/ui/design";
 import { cx } from "@/components/ui/design/hue";
-import { ThemeSwitcher } from "@/components/ui/theme";
+import { ThemeMenu, ThemeSwitcher } from "@/components/ui/theme";
 import { LocaleSwitcher } from "@/components/ui/locale/LocaleSwitcher";
+import { LocaleToggle } from "@/components/ui/locale/LocaleToggle";
 import { BrandMark } from "./BrandMark";
 import "./SiteHeader.css";
 
@@ -118,8 +119,8 @@ export function SiteHeader() {
           </ul>
 
           <div className="site-header__actions">
-            <ThemeSwitcher />
-            <LocaleSwitcher />
+            <ThemeMenu />
+            <LocaleToggle />
             <ButtonLink href="/services?tab=lost" size="sm" arrow>
               {t("cta")}
             </ButtonLink>

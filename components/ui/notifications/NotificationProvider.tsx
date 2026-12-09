@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { NotificationCard } from "./NotificationCard";
 import { CloseIcon } from "./NotificationIcons";
 import type { NotificationItem, NotificationOptions, NotificationsApi } from "./types";
@@ -23,6 +24,7 @@ const NotificationsContext = createContext<NotificationsApi | null>(null);
  * Mounted once in app/layout.tsx.
  */
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("notifications");
   const [state, setState] = useState<State>({ sent: [], shown: [], dismissing: false });
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -68,7 +70,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       <div aria-live="polite">
         {shown.length > 0 && (
           <section
-            aria-label="Notifications"
+            aria-label={t("title")}
             onPointerEnter={() => setHovered(true)}
             onPointerLeave={() => setHovered(false)}
             onFocus={() => setFocused(true)}
@@ -80,12 +82,12 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             }`}
           >
             <header className="flex items-center justify-between gap-4 px-1">
-              <p className="text-base font-bold leading-5 [text-shadow:0_1px_3px_var(--background)]">Notifications</p>
+              <p className="text-base font-bold leading-5 text-ink [text-shadow:0_1px_3px_var(--paper)]">{t("title")}</p>
               <button
                 type="button"
                 onClick={clearAll}
-                aria-label="Fermer les notifications"
-                className="flex size-5 items-center justify-center opacity-85 hover:opacity-100 focus-visible:opacity-100"
+                aria-label={t("closeAll")}
+                className="flex size-5 items-center justify-center text-ink opacity-85 hover:opacity-100 focus-visible:opacity-100"
               >
                 <CloseIcon />
               </button>
@@ -107,7 +109,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
                   <button
                     type="button"
                     onClick={reopen}
-                    aria-label="Afficher toutes les notifications"
+                    aria-label={t("showAll")}
                     className="notification-glass-tab mx-auto block h-[18px] w-[calc(100%-16px)] rounded-b-2xl"
                   />
                 </li>

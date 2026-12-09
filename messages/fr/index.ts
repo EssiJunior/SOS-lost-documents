@@ -10,6 +10,7 @@ import theme from "./theme.json";
 import locale from "./locale.json";
 import footer from "./footer.json";
 import documentTypes from "./document-types.json";
+import notifications from "./notifications.json";
 import landingHero from "./landing-hero.json";
 import landingManifesto from "./landing-manifesto.json";
 import landingRecent from "./landing-recent.json";
@@ -28,6 +29,7 @@ const messages = {
   locale,
   footer,
   documentTypes,
+  notifications,
   landingHero,
   landingManifesto,
   landingRecent,

@@ -1,14 +1,16 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CloseIcon, NotificationIcon } from "./NotificationIcons";
 import type { NotificationItem, NotificationVariant } from "./types";
 
+// Theme tokens: -light backgrounds with -black icons stay ≥ 7:1 in both themes.
 const BADGE: Record<NotificationVariant, string> = {
-  success: "bg-success text-white",
-  error: "bg-red-600 text-white",
-  warning: "bg-amber-500 text-white",
-  info: "bg-secondary text-white",
+  success: "bg-mint-light text-mint-black",
+  error: "bg-coral-light text-coral-black",
+  warning: "bg-amber-light text-amber-black",
+  info: "bg-signal-light text-signal-black",
 };
 
 /**
@@ -16,6 +18,7 @@ const BADGE: Record<NotificationVariant, string> = {
  * appears on the top-left corner on hover / keyboard focus.
  */
 export function NotificationCard({ item, onDismiss }: { item: NotificationItem; onDismiss: () => void }) {
+  const t = useTranslations("notifications");
   const { from, role, body, avatar, variant = "info", href } = item;
 
   const inner = (
@@ -31,16 +34,16 @@ export function NotificationCard({ item, onDismiss }: { item: NotificationItem; 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="flex items-baseline gap-1 pr-8 text-[15px] font-bold leading-[18px]">
           <span className="shrink-0 whitespace-nowrap">{from}</span>
-          {role && <span className="min-w-0 truncate text-secondary dark:text-[#9cc7ec]">{role}</span>}
+          {role && <span className="min-w-0 truncate text-signal-dark">{role}</span>}
         </p>
         <p className="text-[15px] leading-[20px] whitespace-pre-line">{body}</p>
       </div>
-      <span className="absolute right-2 top-3 text-[11px] leading-[14px]">maintenant</span>
+      <span className="absolute right-2 top-3 text-[11px] leading-[14px]">{t("now")}</span>
     </>
   );
 
   const contentClass =
-    "flex items-start gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
+    "flex items-start gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
   return (
     <li className="notification-glass group relative z-[1] min-h-[71px] rounded-2xl py-3 pr-2 pl-3 animate-notification-in motion-reduce:animate-none">
@@ -54,8 +57,8 @@ export function NotificationCard({ item, onDismiss }: { item: NotificationItem; 
       <button
         type="button"
         onClick={onDismiss}
-        aria-label={`Fermer : ${from}`}
-        className="absolute -left-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-[#dadada] bg-white text-black opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none dark:border-white/20 dark:bg-neutral-800 dark:text-white"
+        aria-label={t("dismiss", { from })}
+        className="absolute -left-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-grey-3 bg-paper text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none"
       >
         <CloseIcon className="size-2.5" />
       </button>

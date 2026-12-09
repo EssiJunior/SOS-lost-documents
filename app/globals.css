@@ -6,8 +6,8 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Fonts are loaded by next/font in app/[locale]/layout.tsx, which sets
-   --font-chonburi (titles), --font-domine (body text) and --font-geist-mono
-   (mono labels, dates, numbers). */
+   --font-chonburi (titles) and --font-domine (body text, and the uppercase
+   "mono" labels, dates and numbers: --font-mono points at Domine too). */
 
 /* ══════════════════════════════════════════════════════════
    Design tokens
@@ -233,7 +233,8 @@
 
   --font-sans: var(--font-domine), Georgia, "Times New Roman", serif;
   --font-display: var(--font-chonburi), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Name kept for the t-mono* label style; there is no monospace font in the app. */
+  --font-mono: var(--font-domine), Georgia, "Times New Roman", serif;
 
   --ease-snap: var(--ease-snap);
   --ease-out-expo: var(--ease-out);
@@ -249,7 +250,11 @@
    Base
    ══════════════════════════════════════════════════════════ */
 @layer base {
+  /* Paint the page colour on the root too: some browsers (forced or auto dark
+     modes, stale color-scheme) otherwise show a black canvas through any
+     section without its own background. */
   html {
+    background: var(--paper);
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-padding-top: calc(var(--nav-height) + 24px);

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Détail du dossier" };
 export default function DeclarationDetailPage() {
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Détail du dossier</h1>
+      <h1 className="text-ink">Détail du dossier</h1>
       <DeclarationDetail />
     </>
   );

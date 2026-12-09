@@ -38,6 +38,5 @@ export const HEADER_NAV = [
   { key: "track", href: "/services?tab=track" },
   { key: "about", href: "/about" },
   { key: "contact", href: "/contact" },
-  { key: "agents", href: "/login" },
 ] as const;
 export type HeaderNavKey = (typeof HEADER_NAV)[number]["key"];

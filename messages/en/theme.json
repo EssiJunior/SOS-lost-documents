@@ -2,5 +2,6 @@
   "label": "Theme",
   "light": "Light",
   "dark": "Dark",
-  "system": "System"
+  "system": "System",
+  "current": "Theme: {theme}"
 }

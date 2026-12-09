@@ -265,8 +265,8 @@
   gap: 8px;
 }
 
-/* ── Desktop ── */
-@media (min-width: 1025px) {
+/* ── Desktop: only from 1280px, where links and actions fit side by side ── */
+@media (min-width: 1280px) {
   .site-header__brand {
     grid-column: 1 / span 2;
   }
@@ -293,7 +293,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .site-header__brand {
     grid-column: 1 / span 3;
   }

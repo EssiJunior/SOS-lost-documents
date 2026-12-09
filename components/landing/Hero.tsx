@@ -38,7 +38,7 @@ export function Hero() {
   const step = (key: "declare" | "find" | "verify" | "return") => ({ title: t(`illustration.${key}.title`), side: t(`illustration.${key}.side`) });
 
   return (
-    <Section aria-labelledby="hero-title" surfaceClassName="lp-hero">
+    <Section aria-labelledby="hero-title" className="bg-paper" surfaceClassName="lp-hero">
       <Grid className="lp-hero-title-row">
         <h1 id="hero-title" className="lp-hero-title t-display two-tone col-span-full">
           <span>{t("titleStrong")}</span>

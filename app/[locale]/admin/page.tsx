@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Vue d'ensemble" };
 export default function AdminOverviewPage() {
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Vue d&apos;ensemble</h1>
+      <h1 className="text-ink">Vue d&apos;ensemble</h1>
       <StatCard />
       <RecentActivity />
     </>

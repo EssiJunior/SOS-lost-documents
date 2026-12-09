@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Paramètres" };
 export default function SettingsPage() {
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Paramètres</h1>
+      <h1 className="text-ink">Paramètres</h1>
       <SettingsForm />
     </>
   );

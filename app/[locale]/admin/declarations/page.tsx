@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Déclarations" };
 export default function DeclarationsPage() {
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Déclarations</h1>
+      <h1 className="text-ink">Déclarations</h1>
       <DeclarationsTable />
     </>
   );

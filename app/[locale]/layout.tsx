@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Chonburi, Domine, Geist_Mono } from "next/font/google";
+import { Chonburi, Domine } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -22,12 +22,6 @@ const domine = Domine({
   subsets: ["latin"],
 });
 
-/** Labels, dates, numbers. */
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -47,7 +41,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
 
   return (
     // data-theme is set before paint by ThemeScript, so React must not complain about it.
-    <html lang={locale} suppressHydrationWarning className={`${chonburi.variable} ${domine.variable} ${geistMono.variable} h-full`}>
+    <html lang={locale} suppressHydrationWarning className={`${chonburi.variable} ${domine.variable} h-full`}>
       <head>
         <ThemeScript />
       </head>
