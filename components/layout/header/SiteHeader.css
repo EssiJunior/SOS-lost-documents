@@ -1,0 +1,319 @@
+/* Public header (components/layout/header). Plain global CSS, classes
+   prefixed site-header*, keyframes site-header-*. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40; /* below the notification centre (z-50) */
+  background: var(--paper);
+  border-bottom: 1px solid var(--grey-2);
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+.site-header--hidden {
+  transform: translateY(-100%);
+}
+
+/* Skip link: off screen until focused. */
+.site-header__skip {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 12px;
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.site-header__skip:focus {
+  top: 12px;
+}
+
+.site-header__inner {
+  max-width: var(--max-surface);
+  margin-inline: auto;
+}
+
+.site-header__bar {
+  height: var(--nav-height);
+  align-items: center;
+}
+
+/* ── Brand ── */
+.site-header__brand {
+  grid-column: 1 / span 4;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.site-header__mark {
+  flex: none;
+}
+
+.site-header__caret {
+  animation: site-header-caret 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes site-header-caret {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.site-header__wordmark {
+  font-size: 17px;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ── Desktop links with the sliding highlight ── */
+.site-header__links,
+.site-header__actions {
+  display: none;
+}
+
+.site-header__link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: color var(--dur-2) ease-out;
+}
+
+/* Per-link fill: used for the active link, and as the hover fill when the
+   shared bar is not available. */
+.site-header__link::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  background: var(--signal-light);
+  transform: scaleX(0);
+  transform-origin: 0;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.site-header__link--active::before {
+  background: var(--signal);
+  transform: none;
+}
+
+.site-header__link--active {
+  color: var(--on-signal);
+}
+
+/* The shared bar that slides from link to link. */
+.site-header__links {
+  position: relative;
+}
+
+.site-header__links::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bar-w, 0px);
+  height: var(--bar-h, 0px);
+  translate: var(--bar-x, 0px) var(--bar-y, 0px);
+  scale: 0 1;
+  transform-origin: 0;
+  background: var(--signal);
+  pointer-events: none;
+  transition:
+    translate var(--dur-3) var(--ease-snap),
+    width var(--dur-3) var(--ease-snap),
+    scale var(--dur-3) var(--ease-out);
+}
+
+.site-header__links[data-bar="on"]::before {
+  scale: 1;
+}
+
+.site-header__links[data-bar="jump"]::before {
+  transition: none;
+}
+
+/* While the bar is out, the active link's own fill steps aside. */
+.site-header__links[data-bar="on"] .site-header__link--active::before {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-header__links[data-bar="on"] .site-header__link:hover,
+.site-header__links[data-bar="on"] .site-header__link:focus-visible {
+  color: var(--on-signal);
+}
+
+.site-header__links[data-bar="on"] .site-header__link--active:not(:hover):not(:focus-visible) {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .site-header__links:has(.site-header__link:hover) .site-header__link:not(:hover):not(.site-header__link--active) {
+    color: var(--text-dim);
+  }
+}
+
+.site-header__link:focus-visible {
+  outline-offset: 0;
+}
+
+/* ── Mobile menu button ── */
+.site-header__menu-button {
+  grid-column: -2 / -1;
+  justify-self: end;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 64px;
+  height: 40px;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.site-header__menu-button i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--on-ink);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) ease-out;
+}
+
+.site-header__menu-button--open i:nth-of-type(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header__menu-button--open i:nth-of-type(2) {
+  opacity: 0;
+}
+
+.site-header__menu-button--open i:nth-of-type(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile sheet ── */
+.site-header__sheet {
+  position: fixed;
+  inset: calc(var(--nav-height) + 1px) 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px var(--gutter) 24px;
+  overflow-y: auto;
+  background: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--dur-1) ease-in,
+    transform var(--dur-1) ease-in,
+    visibility 0s linear var(--dur-1);
+}
+
+.site-header__sheet--open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-1) ease-out,
+    visibility 0s;
+}
+
+.site-header__sheet--open li,
+.site-header__sheet--open .site-header__sheet-actions {
+  animation: site-header-row var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(var(--row, 0) * 30ms);
+}
+
+@keyframes site-header-row {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.site-header__sheet-link {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--grey-2);
+}
+
+.site-header__sheet-link--active .t-h5 {
+  margin-left: -8px;
+  padding: 0 8px;
+  color: var(--on-signal);
+  background: var(--signal);
+}
+
+.site-header__sheet-actions {
+  display: grid;
+  gap: 8px;
+}
+
+/* ── Desktop ── */
+@media (min-width: 1025px) {
+  .site-header__brand {
+    grid-column: 1 / span 2;
+  }
+
+  .site-header__links {
+    grid-column: 3 / span 6;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: -10px;
+  }
+
+  .site-header__actions {
+    grid-column: 9 / span 4;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .site-header__menu-button,
+  .site-header__sheet {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-header__brand {
+    grid-column: 1 / span 3;
+  }
+
+  .site-header__links {
+    grid-column: 4 / span 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header__links::before,
+  .site-header__link::before,
+  .site-header__sheet {
+    transition: none;
+  }
+
+  .site-header__caret,
+  .site-header__sheet--open li,
+  .site-header__sheet--open .site-header__sheet-actions {
+    animation: none;
+  }
+}

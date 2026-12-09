@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { PageHeader, Section } from "@/components/ui/design";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 
-export const metadata: Metadata = { title: "Contact" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pages.contact");
+  return { title: t("metaTitle") };
+}
 
 export default function ContactPage() {
+  const t = useTranslations("pages.contact");
   return (
     <>
-      <h1 className="text-primary dark:text-tint">Contact</h1>
-      <div className="grid gap-6 md:grid-cols-2">
-        <ContactForm />
-        <ContactInfo />
-      </div>
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} hue="violet" />
+      <Section surfaceClassName="layout-grid py-12">
+        <div className="col-span-full grid gap-6 md:grid-cols-2">
+          <ContactForm />
+          <ContactInfo />
+        </div>
+      </Section>
     </>
   );
 }

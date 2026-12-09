@@ -1,26 +1,28 @@
+import { Spacer } from "@/components/ui/design";
 import { Hero } from "@/components/landing/Hero";
-import { QuickActions } from "@/components/landing/QuickActions";
+import { Manifesto } from "@/components/landing/Manifesto";
+import { RecentFinds } from "@/components/landing/RecentFinds";
 import { HowItWorks } from "@/components/landing/HowItWorks";
-import { StatsStrip } from "@/components/landing/StatsStrip";
-import { DocumentTypesSection } from "@/components/landing/DocumentTypesSection";
-import { TrustPrivacy } from "@/components/landing/TrustPrivacy";
 import { Faq } from "@/components/landing/Faq";
+import { StatsLedger } from "@/components/landing/StatsLedger";
 import { CtaBanner } from "@/components/landing/CtaBanner";
-import { NotificationDemo } from "@/components/ui/notifications/NotificationDemo";
 
 /** Landing page: presents the service and routes users to each functionality. */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* TEMPORARY: notification preview, remove with NotificationDemo.tsx */}
-      <NotificationDemo />
-      <QuickActions />
+      <Spacer variant="steps" />
+      <Manifesto />
+      <Spacer />
+      <RecentFinds />
+      <Spacer />
       <HowItWorks />
-      <StatsStrip />
-      <DocumentTypesSection />
-      <TrustPrivacy />
+      <Spacer />
       <Faq />
+      <Spacer />
+      <StatsLedger />
+      <Spacer />
       <CtaBanner />
     </>
   );

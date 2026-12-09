@@ -1,0 +1,38 @@
+{
+  "about": {
+    "eyebrow": "About",
+    "title": "Who we are",
+    "metaTitle": "About",
+    "lead": "SOS-Pièces helps people who have lost an identity document get it back, thanks to reports from those who found one."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "metaTitle": "Contact",
+    "lead": "A question about a report, a return or the service? Write to us and our team will reply."
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Report / Search",
+    "metaTitle": "Report / Search",
+    "lead": "Report a lost or found document, or track your case with its reference. Every match is checked by our team."
+  },
+  "legalNotice": {
+    "eyebrow": "Legal information",
+    "title": "Legal notice",
+    "metaTitle": "Legal notice",
+    "lead": "Site publisher, host and contact details."
+  },
+  "privacy": {
+    "eyebrow": "Legal information",
+    "title": "Privacy policy",
+    "metaTitle": "Privacy policy",
+    "lead": "The data we collect, why, how long we keep it, and your rights."
+  },
+  "login": {
+    "eyebrow": "Staff area",
+    "title": "Administrator area",
+    "metaTitle": "Administrator sign-in",
+    "lead": "For authorised staff only. Accounts are created by a super administrator."
+  }
+}

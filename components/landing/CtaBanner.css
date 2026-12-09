@@ -1,0 +1,196 @@
+/* Final CTA band (components/landing/CtaBanner.tsx, CtaBoard.tsx).
+   Plain global CSS: every class and keyframe is prefixed lp-cta-. */
+
+/* The band stays bright in both themes, so inside it the neutrals are pinned
+   to their light-theme values: ink = the always-dark --on-signal, paper and
+   on-ink = white. Eyebrow (ink tone), outline button, tag card, focus rings
+   and the board all read these, so they keep dark-on-light contrast even
+   when the page is dark. */
+.lp-cta {
+  --ink: var(--on-signal);
+  --paper: #ffffff;
+  --on-ink: #ffffff;
+  --grey-1: #f0f4f8;
+  --grey-2: #dde5ee;
+  --grey-3: #c3cfdc;
+  --grey-5: #3f4d60;
+  --grey-6: #233042;
+  --text-dim: #4a586b; /* 7.2:1 on white */
+  color-scheme: light;
+}
+
+.lp-cta-surface {
+  padding-block: 64px;
+}
+
+/* Ruled lines in a darker translucent ink instead of grey. */
+.lp-cta-title {
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--ink) 26%, transparent) 1px, transparent 1px);
+}
+
+/* ── Tag card ── */
+/* Badge on white: a light tint of the hue with dark text, in both themes. */
+.lp-cta-tag .ds-badge {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--hue) 30%, var(--paper));
+}
+
+.lp-cta-headline {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Whole card is the link's hit area. */
+.lp-cta-headline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .lp-cta-tag:hover .lp-cta-headline {
+    text-decoration: underline;
+  }
+}
+
+.lp-cta-scene {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+
+@media (min-width: 801px) {
+  .lp-cta-surface {
+    padding-block: 96px;
+  }
+
+  .lp-cta-visual {
+    margin-top: max(-88px, -8vw);
+  }
+
+  .lp-cta-tag {
+    width: clamp(220px, 22%, 290px);
+  }
+
+  .lp-cta-scene {
+    width: 92%;
+    max-width: 760px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .lp-cta-visual {
+    margin-top: -104px;
+  }
+}
+
+/* ── Isometric board ── */
+.lp-cta-shadow {
+  fill: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.lp-cta-plate-top {
+  fill: var(--grey-6);
+}
+
+.lp-cta-plate-left {
+  fill: var(--ink);
+}
+
+.lp-cta-plate-right {
+  fill: color-mix(in srgb, var(--ink) 70%, var(--grey-6));
+}
+
+.lp-cta-board text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lp-cta-plate-label {
+  fill: var(--grey-3);
+}
+
+.lp-cta-plate-label--accent {
+  fill: var(--signal);
+}
+
+/* Tiles: tints of the hue on white, dark labels (≥ 7:1 even when lit). */
+.lp-cta-key-top {
+  fill: color-mix(in srgb, var(--hue) 34%, var(--paper));
+}
+
+.lp-cta-key-dish {
+  fill: color-mix(in srgb, var(--hue) 22%, var(--paper));
+  fill-opacity: 0.7;
+}
+
+.lp-cta-key-left {
+  fill: color-mix(in srgb, var(--hue) 78%, var(--paper));
+}
+
+.lp-cta-key-right {
+  fill: var(--hue);
+}
+
+.lp-cta-key-glow {
+  fill: var(--hue);
+  opacity: 0;
+}
+
+.lp-cta-key-label {
+  fill: var(--ink);
+}
+
+/* One tile at a time pops up and lights, in POP_ORDER (6 tiles × 2.4s). */
+.lp-cta-key[data-pop] .lp-cta-key-move {
+  animation: lp-cta-pop 14.4s var(--ease-out) infinite;
+  animation-delay: calc(var(--lp-cta-i) * 2.4s);
+}
+
+.lp-cta-key[data-pop] .lp-cta-key-glow {
+  animation: lp-cta-glow 14.4s var(--ease-out) infinite;
+  animation-delay: calc(var(--lp-cta-i) * 2.4s);
+}
+
+@keyframes lp-cta-pop {
+  0%,
+  17%,
+  100% {
+    transform: translateY(0);
+  }
+  3%,
+  13% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes lp-cta-glow {
+  0%,
+  17%,
+  100% {
+    opacity: 0;
+  }
+  3%,
+  13% {
+    opacity: 0.6;
+  }
+}
+
+/* Reduced motion: no loop, the first tile (the tag card's find) stays up. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-cta-key[data-pop] .lp-cta-key-move,
+  .lp-cta-key[data-pop] .lp-cta-key-glow {
+    animation: none;
+  }
+
+  .lp-cta-key[data-rest] .lp-cta-key-move {
+    transform: translateY(-14px);
+  }
+
+  .lp-cta-key[data-rest] .lp-cta-key-glow {
+    opacity: 0.6;
+  }
+}

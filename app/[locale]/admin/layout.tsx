@@ -7,8 +7,8 @@ import { AdminTopbar } from "@/components/layout/AdminTopbar";
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1">
-      <aside className="w-64 shrink-0 border-r border-slate-200 bg-white p-4">
+    <div className="flex flex-1 bg-paper text-ink">
+      <aside className="w-64 shrink-0 border-r border-grey-2 bg-grey-1 p-4">
         <AdminSidebar />
       </aside>
       <div className="flex flex-1 flex-col">

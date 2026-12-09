@@ -16,19 +16,23 @@
   --sf-stripes: 11.11em;
   font-size: calc(clamp(var(--sf-min), 100vw, var(--sf-max)) / (var(--sf-ideal) / 16));
 
-  /* Colour roles (reference role in brackets), from the app palette. */
-  --sf-body: var(--primary); /* [brown] footer background, navy */
-  --sf-text: var(--tint); /* [cream] text and outlines */
+  /* Colour roles (reference role in brackets), from the app palette.
+     Pinned to the light-theme brand values: the footer looks the same in both
+     themes ([data-theme="dark"] remaps --primary/--secondary to light blues,
+     which would put cream text on a pale background). */
+  --sf-body: #123d70; /* [brown] footer background, navy (--primary, light) */
+  --sf-text: #eef5fb; /* [cream] text and outlines (--tint) */
   --sf-ink: #1e293b; /* [dark] text inside fields */
   --sf-white: #fff; /* [light] */
   --sf-slat-1: #86c9a7; /* [yellow] soft green */
   --sf-slat-2: #7fb3e0; /* [orange] sky */
   --sf-slat-3: #3f86c2; /* [vermilion] mid blue */
-  --sf-slat-4: var(--secondary); /* [crimson] blue */
+  --sf-slat-4: #1e6091; /* [crimson] blue (--secondary, light) */
   --sf-accent: #9cc7ec; /* [peach] light sky */
   --sf-error: #c0262d;
   --sf-ease: cubic-bezier(0.625, 0.05, 0, 1);
 
+  color-scheme: light; /* native controls (checkbox, autofill) keep their light look */
   position: relative;
   z-index: 10;
   padding-top: var(--sf-stripes);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { createPixelReveal } from "./pixelReveal";
 import { prefersReducedMotion, useScrollScrub, type ScrubRange } from "./useScrollScrub";
 
@@ -57,6 +58,7 @@ async function drawWordmark(fontFamily: string) {
  * Without JS or with reduced motion, the SVG version is shown as is.
  */
 export function FooterLogo() {
+  const t = useTranslations("footer");
   const wrapRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<SVGTextElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -99,7 +101,7 @@ export function FooterLogo() {
 
   return (
     <div ref={wrapRef} className="site-footer__logo" data-pixel-ready={ready ? "" : undefined}>
-      <svg className="site-footer__logo-frame" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="SOS-Pièces Égarées">
+      <svg className="site-footer__logo-frame" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("logoLabel")}>
         <g fontSize={FONT_SIZE} strokeLinejoin="round" strokeWidth={OUTLINE}>
           <text x={(W - TEXT_WIDTH) / 2 + SHADOW.x} y={BASELINE + SHADOW.y} textLength={TEXT_WIDTH} lengthAdjust="spacingAndGlyphs" fill={INK} stroke={INK}>
             {WORD}

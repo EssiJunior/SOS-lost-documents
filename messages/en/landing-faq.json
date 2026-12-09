@@ -1,0 +1,55 @@
+{
+  "title": "The right questions, before you head out.",
+  "text": "What you need to know to report a loss, report a document you found and get it back safely, free of charge and without detours.",
+  "actions": {
+    "declare": "Report a loss",
+    "contact": "Write to us"
+  },
+  "featured": {
+    "badge": "Guide",
+    "number": "01",
+    "kicker": "Lost ID card",
+    "legend": {
+      "done": "Steps done",
+      "here": "You are here",
+      "todo": "Remaining"
+    },
+    "title": "Lost your ID card? The 4 steps, in order",
+    "summary": "Report the loss here, get a loss certificate from the police station, follow the matches, then collect your card or start a renewal. The order that saves you the most time.",
+    "readTime": "4 min read",
+    "category": "Lost document"
+  },
+  "listLabel": "Frequently asked questions",
+  "items": {
+    "cost": {
+      "question": "How much does the service cost?",
+      "answer": "Nothing. Reporting a loss, reporting a found document, tracking your case and collecting your document are completely free. Nobody should ask you for money on our behalf: if it happens, write to us.",
+      "kind": "Pricing",
+      "readTime": "20 s read"
+    },
+    "documents": {
+      "question": "Which documents can I report?",
+      "answer": "The most common official documents: national ID card (CNI), passport, driving licence, student card and civil status records (birth, marriage, death). For any other document, choose “Other” and describe it.",
+      "kind": "Documents",
+      "readTime": "30 s read"
+    },
+    "privacy": {
+      "question": "How do you protect my data?",
+      "answer": "Your document numbers are never shown in full: only a few characters stay visible, the rest is masked. Every match is checked by a staff member before anyone is put in touch, and your contact details are never published or sold.",
+      "kind": "Privacy",
+      "readTime": "40 s read"
+    },
+    "found": {
+      "question": "I found a document. What should I do?",
+      "answer": "Report it on the Services page, under “found document”: type of document, where and when you found it. Keep it somewhere safe or drop it off at a partner point. We get back to you as soon as an owner matches.",
+      "kind": "Found document",
+      "readTime": "40 s read"
+    },
+    "retrieve": {
+      "question": "How do I get my document back?",
+      "answer": "As soon as a match is confirmed, we let you know. You then prove the document is yours (identity check by a staff member) and collect it at the return point we give you, at the agreed time.",
+      "kind": "Return",
+      "readTime": "30 s read"
+    }
+  }
+}

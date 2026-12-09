@@ -1,91 +1,195 @@
 @import "tailwindcss";
 
-/* Fonts are loaded by next/font in app/layout.tsx, which sets these variables
-   on <html>: --font-arvo (h1–h6), --font-lato (body text) and
-   --font-geist-mono (code). */
+/* Theme switching: `dark:` utilities follow the data-theme attribute that
+   ThemeProvider sets on <html> ("light" | "dark", resolved from the user's
+   choice of Light / Dark / System), not the OS media query. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Fonts are loaded by next/font in app/[locale]/layout.tsx, which sets
+   --font-geist-sans (display + body) and --font-geist-mono (labels, data). */
+
+/* ══════════════════════════════════════════════════════════
+   Design tokens
+   Editorial, high-contrast system: ink on paper, hairline greys, one bright
+   "signal" accent (the brand sky blue) and four category hues. Every text
+   pairing below meets WCAG AAA (≥ 7:1) except where marked AA (≥ 4.5:1);
+   scripts/check-contrast.mjs verifies them. Never put body text in grey-4.
+   ══════════════════════════════════════════════════════════ */
 :root {
-  /* ── Colors ──────────────────────────────────────── */
-  /* Palette from the owner's HTML prototype (SOS_PIECES_demo_enrichie.html). */
-  --background: #f3f6fa; /* page */
-  --foreground: #1e293b; /* body text */
-  --primary: #123d70; /* navy: header, buttons, headings */
-  --secondary: #1e6091; /* blue: accents, links, notes border */
-  --tint: #eef5fb; /* pale blue: notes, highlighted panels */
-  --success: #176b45; /* green: confirmations */
-  --muted: #5d6875; /* grey: secondary text */
-  --border: #cbd5e1; /* inputs and separators */
+  color-scheme: light;
 
-  /* ── Type scale ──────────────────────────────────── */
-  /* Headings use Arvo, which only has 400 and 700, so heading weights are one
-     of those. Body text uses Lato (loaded at 300, 400, 700 and 900). */
-  --h1-size: clamp(2.317rem, calc(1.83rem + 2.437vw), 3.962rem);
-  --h1-weight: 700;
-  --h1-line-height: 1.42;
-  --h1-letter-spacing: 0.008em;
+  /* ── Neutrals ───────────────────────────────────────── */
+  --paper: #ffffff; /* page background */
+  --ink: #0b1422; /* text, solid buttons, ink sections (18.5:1 on paper) */
+  --grey-1: #f0f4f8; /* raised surfaces, secondary buttons */
+  --grey-2: #dde5ee; /* hairlines, dividers */
+  --grey-3: #c3cfdc; /* stronger rules */
+  --grey-4: #8494a8; /* decoration only (icons next to text, dots) */
+  --grey-5: #3f4d60; /* muted text (8.6:1) */
+  --grey-6: #233042; /* rules on ink sections */
+  --text-dim: #4a586b; /* small labels, meta (7.2:1) */
+  --field-border: #6b7a8f; /* form controls: 4.4:1, above the 3:1 UI minimum */
+  --dot: #b4c1cf; /* dotted "paper" texture */
+  --on-ink: var(--paper); /* text on ink surfaces */
+  --on-signal: #0b1422; /* text on the signal accent, in both themes */
 
-  --h2-size: clamp(1.656rem, calc(1.469rem + 0.931vw), 2.284rem);
-  --h2-weight: 700;
-  --h2-line-height: 1.47;
-  --h2-letter-spacing: 0.016em;
+  /* ── Brand (from the owner's prototype) ─────────────── */
+  --primary: #123d70; /* navy */
+  --secondary: #1e6091; /* blue */
+  --tint: #eef5fb; /* pale blue */
+  --success: #176b45; /* green */
 
-  --h3-size: clamp(1.522rem, calc(1.383rem + 0.694vw), 1.991rem);
-  --h3-weight: 700;
-  --h3-line-height: 1.47;
-  --h3-letter-spacing: 0.016em;
+  /* ── Hue families: white < light < base < dark < black ─
+     -white / -light: backgrounds. base: markers, fills.
+     -dark: text on paper (AA). -black: text on -light (AAA). */
+  --signal-white: #eef6fd;
+  --signal-light: #cfe5fa;
+  --signal: #6cb6f5; /* brand sky: CTA band, highlights (9.4:1 with ink) */
+  --signal-dark: #1e6091;
+  --signal-black: #0e2e55;
 
-  --h4-size: clamp(1.399rem, calc(1.3rem + 0.496vw), 1.734rem);
-  --h4-weight: 700;
-  --h4-line-height: 1.47;
-  --h4-letter-spacing: 0.016em;
+  --amber-white: #fff9e5;
+  --amber-light: #ffeaa6;
+  --amber: #ffc81f;
+  --amber-dark: #8a5d00;
+  --amber-black: #2b2106;
 
-  --h5-size: clamp(1.287rem, calc(1.22rem + 0.333vw), 1.511rem);
-  --h5-weight: 400;
-  --h5-line-height: 1.52;
-  --h5-letter-spacing: 0.02em;
+  --mint-white: #e9fbf5;
+  --mint-light: #bdf4e2;
+  --mint: #17d69e;
+  --mint-dark: #0a7354;
+  --mint-black: #06291f;
 
-  --h6-size: clamp(1.183rem, calc(1.143rem + 0.199vw), 1.317rem);
-  --h6-weight: 400;
-  --h6-line-height: 1.52;
-  --h6-letter-spacing: 0.02em;
+  --violet-white: #f8f1ff;
+  --violet-light: #ead6ff;
+  --violet: #a45bff;
+  --violet-dark: #6a22c9;
+  --violet-black: #230f40;
 
-  --body-xl-size: clamp(1.088rem, calc(1.07rem + 0.089vw), 1.148rem);
-  --body-xl-weight: 400;
-  --body-xl-line-height: 1.52;
-  --body-xl-letter-spacing: 0.024em;
+  --coral-white: #fff2ee;
+  --coral-light: #ffd6cb;
+  --coral: #ff7a59;
+  --coral-dark: #b0391c;
+  --coral-black: #3d1108;
 
-  --body-size: 1rem;
-  --body-weight: 400;
-  --body-line-height: 1.52;
-  --body-letter-spacing: 0.024em;
+  /* ── Layout ─────────────────────────────────────────── */
+  --columns: 6;
+  --gutter: 10px;
+  --gap: 10px;
+  --max-surface: 1680px;
+  --nav-height: 64px;
+  --space-xs: 20px;
+  --space-s: 48px;
+  --space-m: 96px;
+  --space-l: 144px;
 
-  --body-sm-size: clamp(0.871rem, calc(0.934rem - 0.071vw), 0.919rem);
-  --body-sm-weight: 400;
-  --body-sm-line-height: 1.57;
-  --body-sm-letter-spacing: 0.024em;
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease-snap: cubic-bezier(0.75, 0, 0.1, 0.99);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 0.2s;
+  --dur-2: 0.3s;
+  --dur-3: 0.4s;
+  --dur-4: 0.5s;
+
+  /* Legacy aliases (footer, loader, notifications, placeholders). */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: var(--grey-5);
+  --border: var(--grey-3);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 801px) {
   :root {
-    /* Not in the prototype (light only): derived navy-based dark theme. */
-    --background: #0b1422;
-    --foreground: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #334155;
+    --columns: 12;
+    --gutter: 24px;
+    --gap: 12px;
+    --nav-height: 72px;
   }
 }
 
-/* `inline` because these tokens point at variables set at runtime (next/font
-   and :root), so Tailwind must emit var() references, not resolved values. */
+/* Dark theme: neutrals invert; hue families flip so -light stays a quiet
+   background and -black stays the high-contrast text on it. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0a1220;
+  --ink: #eef3f9; /* 17.0:1 on paper */
+  --grey-1: #121c2c;
+  --grey-2: #1f2b3d;
+  --grey-3: #34445b;
+  --grey-4: #66778d;
+  --grey-5: #b8c4d3; /* 10.6:1 */
+  --grey-6: #c9d3df;
+  --text-dim: #a9b6c7; /* 8.9:1 */
+  --field-border: #7d8ea4; /* 5.4:1 */
+  --dot: #2a384c;
+
+  --primary: #9fcbf5; /* navy text would vanish on dark: use light blue */
+  --secondary: #8cc4f3;
+  --tint: #eef5fb;
+  --success: #5fd3a0;
+
+  --signal-white: #0c1a2b;
+  --signal-light: #143458;
+  --signal: #7cc0ff;
+  --signal-dark: #9fd0ff;
+  --signal-black: #e3f1ff;
+
+  --amber-white: #1d1704;
+  --amber-light: #3b2e05;
+  --amber: #ffc81f;
+  --amber-dark: #ffd666;
+  --amber-black: #fff3c7;
+
+  --mint-white: #04201a;
+  --mint-light: #08392d;
+  --mint: #17d69e;
+  --mint-dark: #5fe7bd;
+  --mint-black: #d7fbef;
+
+  --violet-white: #1a0c30;
+  --violet-light: #2f1757;
+  --violet: #b47aff;
+  --violet-dark: #cfa8ff;
+  --violet-black: #f1e6ff;
+
+  --coral-white: #2a0d06;
+  --coral-light: #4a1a0e;
+  --coral: #ff8a6b;
+  --coral-dark: #ffad97;
+  --coral-black: #ffe5dd;
+}
+
+/* Users who ask the OS for more contrast: no greyed text, firmer lines. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="dark"] {
+    --grey-5: var(--ink);
+    --text-dim: var(--ink);
+    --grey-2: var(--grey-4);
+    --grey-3: var(--grey-4);
+    --field-border: var(--ink);
+  }
+}
+
+/* `inline` because these tokens point at variables that change at runtime
+   (theme, next/font), so Tailwind must emit var() references. */
 @theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-grey-1: var(--grey-1);
+  --color-grey-2: var(--grey-2);
+  --color-grey-3: var(--grey-3);
+  --color-grey-4: var(--grey-4);
+  --color-grey-5: var(--grey-5);
+  --color-grey-6: var(--grey-6);
+  --color-dim: var(--text-dim);
+  --color-field: var(--field-border);
+  --color-on-ink: var(--on-ink);
+  --color-on-signal: var(--on-signal);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  /* ── Brand colors ───────────────────────────────── */
-  /* Usable as bg-primary, text-secondary, border-border, bg-tint, etc.
-     Text contrast: primary (11:1) and secondary (6.6:1) are fine on light
-     backgrounds but too dark on the dark theme, so pair heading/link text as
-     "text-primary dark:text-tint". */
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-tint: var(--tint);
@@ -93,28 +197,80 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
 
-  --font-heading: var(--font-arvo), Georgia, serif;
-  --font-sans: var(--font-lato), Arial, Helvetica, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --color-signal-white: var(--signal-white);
+  --color-signal-light: var(--signal-light);
+  --color-signal: var(--signal);
+  --color-signal-dark: var(--signal-dark);
+  --color-signal-black: var(--signal-black);
+  --color-amber-white: var(--amber-white);
+  --color-amber-light: var(--amber-light);
+  --color-amber: var(--amber);
+  --color-amber-dark: var(--amber-dark);
+  --color-amber-black: var(--amber-black);
+  --color-mint-white: var(--mint-white);
+  --color-mint-light: var(--mint-light);
+  --color-mint: var(--mint);
+  --color-mint-dark: var(--mint-dark);
+  --color-mint-black: var(--mint-black);
+  --color-violet-white: var(--violet-white);
+  --color-violet-light: var(--violet-light);
+  --color-violet: var(--violet);
+  --color-violet-dark: var(--violet-dark);
+  --color-violet-black: var(--violet-black);
+  --color-coral-white: var(--coral-white);
+  --color-coral-light: var(--coral-light);
+  --color-coral: var(--coral);
+  --color-coral-dark: var(--coral-dark);
+  --color-coral-black: var(--coral-black);
+
+  /* Current hue (set with a hue-* utility): bg-hue-light, text-hue-black… */
+  --color-hue-white: var(--hue-white, var(--grey-1));
+  --color-hue-light: var(--hue-light, var(--grey-1));
+  --color-hue: var(--hue, var(--ink));
+  --color-hue-dark: var(--hue-dark, var(--ink));
+  --color-hue-black: var(--hue-black, var(--ink));
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-snap: var(--ease-snap);
+  --ease-out-expo: var(--ease-out);
 }
 
-/* ── Base ─────────────────────────────────────────── */
+/* Breakpoints of the 6 → 12 column grid. */
+@theme {
+  --breakpoint-md: 50.0625rem; /* 801px: 12 columns */
+  --breakpoint-lg: 64.0625rem; /* 1025px: full header */
+}
+
+/* ══════════════════════════════════════════════════════════
+   Base
+   ══════════════════════════════════════════════════════════ */
 @layer base {
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    font-size: var(--body-size);
-    font-weight: var(--body-weight);
-    line-height: var(--body-line-height);
-    letter-spacing: var(--body-letter-spacing);
+  html {
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--nav-height) + 24px);
   }
 
-  h1 {
-    font-size: var(--h1-size);
-    font-weight: var(--h1-weight);
-    line-height: var(--h1-line-height);
-    letter-spacing: var(--h1-letter-spacing);
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 350;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
   }
 
   h1,
@@ -123,43 +279,263 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
   }
 
+  /* Plain headings get the matching t-h* size; a t-* class overrides it. */
+  h1 {
+    @apply t-h1;
+  }
   h2 {
-    font-size: var(--h2-size);
-    font-weight: var(--h2-weight);
-    line-height: var(--h2-line-height);
-    letter-spacing: var(--h2-letter-spacing);
+    @apply t-h2;
   }
-
   h3 {
-    font-size: var(--h3-size);
-    font-weight: var(--h3-weight);
-    line-height: var(--h3-line-height);
-    letter-spacing: var(--h3-letter-spacing);
+    @apply t-h3;
   }
-
   h4 {
-    font-size: var(--h4-size);
-    font-weight: var(--h4-weight);
-    line-height: var(--h4-line-height);
-    letter-spacing: var(--h4-letter-spacing);
+    @apply t-h4;
   }
-
   h5 {
-    font-size: var(--h5-size);
-    font-weight: var(--h5-weight);
-    line-height: var(--h5-line-height);
-    letter-spacing: var(--h5-letter-spacing);
+    @apply t-h5;
+  }
+  h6 {
+    @apply t-h6;
   }
 
-  h6 {
-    font-size: var(--h6-size);
-    font-weight: var(--h6-weight);
-    line-height: var(--h6-line-height);
-    letter-spacing: var(--h6-letter-spacing);
+  p {
+    text-wrap: pretty;
   }
+
+  strong,
+  b {
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   Type scale (mobile first; larger from 801px)
+   ══════════════════════════════════════════════════════════ */
+@utility t-display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  @media (min-width: 801px) {
+    font-size: clamp(64px, 7.2vw, 104px);
+  }
+}
+@utility t-h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  @media (min-width: 801px) {
+    font-size: clamp(48px, 5.6vw, 80px);
+  }
+}
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  @media (min-width: 801px) {
+    font-size: clamp(40px, 4.7vw, 56px);
+  }
+}
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  @media (min-width: 801px) {
+    font-size: 40px;
+  }
+}
+@utility t-h4 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  @media (min-width: 801px) {
+    font-size: 32px;
+  }
+}
+@utility t-h5 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  @media (min-width: 801px) {
+    font-size: 24px;
+  }
+}
+@utility t-h6 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  @media (min-width: 801px) {
+    font-size: 20px;
+  }
+}
+@utility t-body {
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+@utility t-small {
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+@utility t-xs {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+/* Mono labels: uppercase, tabular numbers. */
+@utility t-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+@utility t-mono-s {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+@utility t-mono-xs {
+  font-family: var(--font-mono);
+  font-size: 11px; /* reference uses 10px; 11px keeps small caps legible */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two-tone headline: first span ink, the rest softened. */
+@utility two-tone {
+  color: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  & > span:first-child {
+    color: var(--ink);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   Layout
+   ══════════════════════════════════════════════════════════ */
+/* Centred page band (max 1680px). */
+@utility surface {
+  max-width: var(--max-surface);
+  margin-inline: auto;
+  padding-block: 24px;
+}
+
+/* 6-column grid on mobile, 12 from 801px, with page gutters. */
+@utility layout-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-inline: var(--gutter);
+}
+
+/* Dotted "graph paper" texture. */
+@utility paper-dots {
+  background:
+    radial-gradient(circle at 1px 1px, var(--dot) 0.5px, transparent 0.85px) 0 0 / 10px 10px,
+    radial-gradient(circle at 1px 1px, var(--dot) 0.5px, transparent 0.85px) 5px 5px / 10px 10px,
+    var(--paper);
+}
+
+/* Lined headline: a hairline under every line of text. */
+@utility ruled {
+  background-image: linear-gradient(to top, var(--grey-3) 1px, transparent 1px);
+  background-size: 100% 1lh;
+  line-height: round(up, 1.1em, 1px);
+}
+
+/* Underline that draws in from the left on hover / focus. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    background-size var(--dur-3) var(--ease-out),
+    color var(--dur-1) ease-out;
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+  @media (hover: hover) {
+    &:hover {
+      background-size: 100% 1px;
+    }
+  }
+}
+
+/* Hue scopes: set --hue-* for Badge, Eyebrow, bg-hue-light, text-hue-dark… */
+@utility hue-signal {
+  --hue-white: var(--signal-white);
+  --hue-light: var(--signal-light);
+  --hue: var(--signal);
+  --hue-dark: var(--signal-dark);
+  --hue-black: var(--signal-black);
+}
+@utility hue-amber {
+  --hue-white: var(--amber-white);
+  --hue-light: var(--amber-light);
+  --hue: var(--amber);
+  --hue-dark: var(--amber-dark);
+  --hue-black: var(--amber-black);
+}
+@utility hue-mint {
+  --hue-white: var(--mint-white);
+  --hue-light: var(--mint-light);
+  --hue: var(--mint);
+  --hue-dark: var(--mint-dark);
+  --hue-black: var(--mint-black);
+}
+@utility hue-violet {
+  --hue-white: var(--violet-white);
+  --hue-light: var(--violet-light);
+  --hue: var(--violet);
+  --hue-dark: var(--violet-dark);
+  --hue-black: var(--violet-black);
+}
+@utility hue-coral {
+  --hue-white: var(--coral-white);
+  --hue-light: var(--coral-light);
+  --hue: var(--coral);
+  --hue-dark: var(--coral-dark);
+  --hue-black: var(--coral-black);
 }
 
 /* ── Notifications (components/ui/notifications) ── */
@@ -167,8 +543,7 @@
    border and a sheen, floating over soft brand-coloured lights (the
    "aurora" behind the stack). Glass is only visible when something sits
    behind it; the aurora makes sure it always has colour to blur, even on
-   a plain page. Change --glass-glow-* to change the colour of the light.
-   Colours follow the app palette: blue, sky and the prototype's soft green. */
+   a plain page. Change --glass-glow-* to change the colour of the light. */
 :root {
   --glass-fill: rgb(255 255 255 / 0.24);
   --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.12) 55%, rgb(255 255 255 / 0.04) 100%);
@@ -182,19 +557,17 @@
   --glass-glow-3: rgb(134 201 167 / 0.7); /* soft green (#86c9a7) */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --glass-fill: rgb(255 255 255 / 0.1);
-    --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.02) 100%);
-    --glass-border: rgb(255 255 255 / 0.18);
-    --glass-hi: rgb(255 255 255 / 0.4);
-    --glass-lo: rgb(255 255 255 / 0.08);
-    --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
-    --glass-text: #fff;
-    --glass-glow-1: rgb(30 96 145 / 0.65);
-    --glass-glow-2: rgb(18 61 112 / 0.85);
-    --glass-glow-3: rgb(23 107 69 / 0.5);
-  }
+[data-theme="dark"] {
+  --glass-fill: rgb(255 255 255 / 0.1);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.02) 100%);
+  --glass-border: rgb(255 255 255 / 0.18);
+  --glass-hi: rgb(255 255 255 / 0.4);
+  --glass-lo: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  --glass-text: #fff;
+  --glass-glow-1: rgb(30 96 145 / 0.65);
+  --glass-glow-2: rgb(18 61 112 / 0.85);
+  --glass-glow-3: rgb(23 107 69 / 0.5);
 }
 
 @utility notification-glass {

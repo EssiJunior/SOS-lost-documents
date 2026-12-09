@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { RetroButton } from "@/components/ui/RetroButton";
-import { subscribeNewsletter } from "@/lib/actions/newsletter";
+import { subscribeNewsletter, type NewsletterError } from "@/lib/actions/newsletter";
 
 type FieldKey = "name" | "email";
 type FieldState = "idle" | "success" | "error";
@@ -13,27 +14,27 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FIELDS: {
   key: FieldKey;
   name: string;
-  label: string;
-  placeholder: string;
   type: string;
   autoComplete: string;
   valid: (v: string) => boolean;
 }[] = [
-  { key: "name", name: "full_name", label: "Nom complet", placeholder: "Nom complet", type: "text", autoComplete: "name", valid: (v) => { const t = v.trim(); return t.length > 0 && t.length <= 200; } },
-  { key: "email", name: "email", label: "Email", placeholder: "Email", type: "email", autoComplete: "email", valid: (v) => { const t = v.trim(); return t.length <= 254 && EMAIL.test(t); } },
+  { key: "name", name: "full_name", type: "text", autoComplete: "name", valid: (v) => { const t = v.trim(); return t.length > 0 && t.length <= 200; } },
+  { key: "email", name: "email", type: "email", autoComplete: "email", valid: (v) => { const t = v.trim(); return t.length <= 254 && EMAIL.test(t); } },
 ];
 
-const MESSAGES = {
-  "invalid-name": "Indiquez votre nom complet.",
-  "invalid-email": "Indiquez une adresse email valide.",
-  consent: "Cochez la case pour vous inscrire.",
-  early: "Formulaire envoyé trop vite. Veuillez réessayer.",
-  failed: "Une erreur est survenue. Veuillez réessayer.",
-} as const;
+type MessageCode = NewsletterError | "early";
+
+/** Server/client error codes -> footer.form.errors.<key>. */
+const MESSAGE_KEYS = {
+  "invalid-name": "invalidName",
+  "invalid-email": "invalidEmail",
+  consent: "consent",
+  early: "early",
+  failed: "failed",
+} as const satisfies Record<MessageCode, string>;
 
 /** Anti-bot: humans take longer than this to fill the form. */
 const MIN_FILL_MS = 5000;
-const THANKS = ["Merci", "!"];
 
 function SuccessIcon() {
   return (
@@ -56,6 +57,7 @@ function ErrorIcon() {
 
 /** Footer sign-up form ("Restez informé"), with the reference's validation states and thank-you animation. */
 export function FooterNewsletterForm() {
+  const t = useTranslations("footer.form");
   const formRef = useRef<HTMLFormElement>(null);
   const noteRef = useRef<HTMLDivElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
@@ -65,7 +67,7 @@ export function FooterNewsletterForm() {
   const [states, setStates] = useState<Record<FieldKey, FieldState>>({ name: "idle", email: "idle" });
   const [consentInvalid, setConsentInvalid] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<MessageCode | null>(null);
 
   // Time origin shared with event.timeStamp (performance.now()).
   useEffect(() => {
@@ -91,10 +93,10 @@ export function FooterNewsletterForm() {
     if (firstInvalid) return inputs.current[firstInvalid.key]?.focus();
     if (!consentRef.current?.checked) {
       setConsentInvalid(true);
-      setMessage(MESSAGES.consent);
+      setMessage("consent");
       return consentRef.current?.focus();
     }
-    if (e.timeStamp - mountedAt.current < MIN_FILL_MS) return setMessage(MESSAGES.early);
+    if (e.timeStamp - mountedAt.current < MIN_FILL_MS) return setMessage("early");
 
     setStatus("sending");
     let result: Awaited<ReturnType<typeof subscribeNewsletter>>;
@@ -109,7 +111,7 @@ export function FooterNewsletterForm() {
       return;
     }
     setStatus("idle");
-    setMessage(MESSAGES[result.error]);
+    setMessage(result.error);
     if (result.error === "invalid-name" || result.error === "invalid-email") {
       const key: FieldKey = result.error === "invalid-name" ? "name" : "email";
       setStates((s) => ({ ...s, [key]: "error" }));
@@ -119,6 +121,7 @@ export function FooterNewsletterForm() {
   }
 
   const sending = status === "sending";
+  const thanks = t("thanks").split(" ");
 
   return (
     <div className="site-footer__form" data-sent={status === "sent" ? "" : undefined}>
@@ -126,7 +129,7 @@ export function FooterNewsletterForm() {
         {FIELDS.map((field, i) => (
           <div key={field.key} className="site-footer__field" data-state={states[field.key]} data-anim="field" style={{ "--i": i } as React.CSSProperties}>
             <label htmlFor={`footer-${field.key}`} className="sr-only">
-              {field.label}
+              {t(`${field.key}Label`)}
             </label>
             <input
               ref={(el) => {
@@ -137,7 +140,7 @@ export function FooterNewsletterForm() {
               type={field.type}
               required
               autoComplete={field.autoComplete}
-              placeholder={field.placeholder}
+              placeholder={t(`${field.key}Placeholder`)}
               aria-invalid={states[field.key] === "error" || undefined}
               className="site-footer__input"
               onBlur={() => {
@@ -167,30 +170,32 @@ export function FooterNewsletterForm() {
             className="site-footer__checkbox"
           />
           <label htmlFor="footer-consent" className="site-footer__consent-label">
-            J&apos;accepte de recevoir des emails de SOS-Pièces et la{" "}
-            <Link href="/legal/privacy" className="site-footer__consent-link">
-              Politique de confidentialité
-            </Link>
-            .
+            {t.rich("consent", {
+              link: (chunks) => (
+                <Link href="/legal/privacy" className="site-footer__consent-link">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </label>
         </div>
 
         {message && (
           <p className="site-footer__message" role="alert">
-            {message}
+            {t(`errors.${MESSAGE_KEYS[message]}`)}
           </p>
         )}
 
         <RetroButton type="submit" disabled={sending} className="site-footer__submit" data-anim="field" style={{ "--i": 3 } as React.CSSProperties}>
-          {sending ? "Envoi…" : "S'inscrire"}
+          {sending ? t("sending") : t("submit")}
         </RetroButton>
       </form>
 
       <div ref={noteRef} className="site-footer__note" tabIndex={-1} aria-live="polite">
-        {status === "sent" && <span className="sr-only">Inscription confirmée. Merci !</span>}
+        {status === "sent" && <span className="sr-only">{t("confirmed")}</span>}
         <p className="site-footer__thanks" aria-hidden>
-          {THANKS.map((word, i) => (
-            <span key={word} className="site-footer__word-mask">
+          {thanks.map((word, i) => (
+            <span key={i} className="site-footer__word-mask">
               <span className="site-footer__word" style={{ "--i": i } as React.CSSProperties}>
                 {word}
               </span>

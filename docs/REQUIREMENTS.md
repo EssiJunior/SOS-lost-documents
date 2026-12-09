@@ -13,7 +13,7 @@ A platform where:
 - the system **matches** lost and found declarations automatically;
 - staff (admins/agents) **verify** each match by hand and organise the **return** of the document.
 
-Context: Cameroon (examples use Yaoundé). The UI is in French.
+Context: Cameroon (examples use Yaoundé). The UI is in French (default) and English.
 
 ## 2. Actors
 
@@ -99,7 +99,7 @@ Context: Cameroon (examples use Yaoundé). The UI is in French.
 3. **Partners**: will municipal services or the police be involved, and what access will
    they have?
 4. **Storage and hosting**: which database, and where is it hosted? This matters for data residency.
-5. **Languages**: French only, or French and English?
+5. ~~**Languages**: French only, or French and English?~~ Decided: French (default) and English, with next-intl.
 6. **Fees**: is the service free, or is there a fee or reward?
 7. **Public matching**: can a visitor see that a possible match exists, or only admins?
    The current structure lets visitors see only their file's status.

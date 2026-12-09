@@ -1,0 +1,38 @@
+{
+  "title": "Pièces retrouvées récemment",
+  "meta": "Dernière annonce {date} · {count, plural, one {# annonce} other {# annonces}}",
+  "allLink": "Toutes les annonces",
+  "number": "N° {number}",
+  "items": {
+    "cni-mokolo": {
+      "title": "Carte nationale d’identité retrouvée au marché Mokolo",
+      "summary": "Déposée au poste de police du 2e arrondissement. Le titulaire peut la récupérer sur présentation d’un justificatif après vérification.",
+      "place": "Marché Mokolo"
+    },
+    "passport-akwa": {
+      "title": "Passeport retrouvé dans un taxi à Akwa",
+      "summary": "Remis à notre point relais d’Akwa par le chauffeur. Un rapprochement avec une déclaration de perte est en cours de vérification.",
+      "place": "Akwa"
+    },
+    "license-bastos": {
+      "title": "Permis de conduire retrouvé près du rond-point Bastos",
+      "summary": "Trouvé sur la chaussée par un passant qui l’a déclaré en ligne. Le permis est conservé jusqu’à la restitution.",
+      "place": "Bastos"
+    },
+    "student-ngoa": {
+      "title": "Carte d’étudiant retrouvée à l’Université de Yaoundé I",
+      "summary": "Rapportée au service de la scolarité de Ngoa-Ekellé. L’étudiant concerné a été notifié par SMS.",
+      "place": "Ngoa-Ekellé"
+    },
+    "civil-bonamoussadi": {
+      "title": "Acte de naissance retrouvé à Bonamoussadi",
+      "summary": "Retrouvé dans une enveloppe kraft près d’une agence de transfert. Restitution prévue en mairie.",
+      "place": "Bonamoussadi"
+    },
+    "cni-bafoussam": {
+      "title": "Carte nationale d’identité retrouvée à la gare routière",
+      "summary": "Déposée au guichet de la gare routière de Bafoussam. En attente d’une déclaration de perte correspondante.",
+      "place": "Gare routière"
+    }
+  }
+}

@@ -1,0 +1,407 @@
+/* Design-system primitives (components/ui/design). Plain global CSS, every
+   class prefixed ds-. Tokens come from app/globals.css. */
+
+/* ── Button: solid block with a colour wipe from the left on hover ── */
+.ds-btn {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--on-ink);
+  --btn-wipe: var(--signal);
+  --btn-wipe-fg: var(--on-signal);
+  --btn-border: transparent;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 148px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  box-shadow: inset 0 0 0 1px var(--btn-border);
+  transition: color var(--dur-2) var(--ease-out);
+  cursor: pointer;
+}
+
+.ds-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-wipe);
+  transform: scaleX(0);
+  transform-origin: 100%;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.ds-btn__arrow {
+  flex: none;
+  transition: transform var(--dur-3) var(--ease-snap);
+}
+
+.ds-btn:focus-visible {
+  color: var(--btn-wipe-fg);
+}
+
+.ds-btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: 0;
+}
+
+@media (hover: hover) {
+  .ds-btn:hover {
+    color: var(--btn-wipe-fg);
+  }
+  .ds-btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: 0;
+  }
+  .ds-btn:hover .ds-btn__arrow {
+    transform: translateX(3px);
+  }
+}
+
+.ds-btn:disabled,
+.ds-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ds-btn--outline {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --btn-wipe: var(--ink);
+  --btn-wipe-fg: var(--on-ink);
+  --btn-border: var(--grey-3);
+}
+
+.ds-btn--secondary {
+  --btn-bg: var(--grey-1);
+  --btn-fg: var(--ink);
+  --btn-wipe: var(--ink);
+  --btn-wipe-fg: var(--on-ink);
+  --btn-border: var(--grey-2);
+}
+
+/* On an ink section. */
+.ds-btn--on-ink {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+  --btn-wipe: var(--signal);
+  --btn-wipe-fg: var(--on-signal);
+}
+
+/* On the signal band: ink text there is always dark, so pin the colours. */
+.ds-btn--on-signal {
+  --btn-bg: var(--on-signal);
+  --btn-fg: #fff;
+  --btn-wipe: #fff;
+  --btn-wipe-fg: var(--on-signal);
+}
+
+.ds-btn--sm {
+  gap: 10px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.ds-btn--full {
+  width: 100%;
+}
+
+/* ── Arrow link ── */
+.ds-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ds-arrow-link .ds-btn__arrow {
+  width: 12px;
+  height: 12px;
+}
+
+@media (hover: hover) {
+  .ds-arrow-link:hover .ds-btn__arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* ── Eyebrow: mono label with a square marker ── */
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--grey-1);
+  box-shadow: inset 0 -1px 0 var(--grey-2);
+}
+
+.ds-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--hue, var(--ink));
+}
+
+.ds-eyebrow--ink {
+  color: var(--on-ink);
+  background: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--grey-6);
+}
+
+.ds-eyebrow--paper {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--grey-2);
+}
+
+.ds-eyebrow--hue {
+  color: var(--hue-black, var(--ink));
+  background: var(--hue-light, var(--grey-1));
+  box-shadow: none;
+}
+
+/* ── Badge: small mono tag with a dot ── */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hue-black, var(--ink));
+  background: var(--hue-light, var(--grey-1));
+}
+
+.ds-badge__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--hue, var(--ink));
+}
+
+.ds-badge--grey {
+  color: var(--grey-5);
+  background: var(--grey-1);
+}
+
+.ds-badge--paper {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ── Plate: tinted panel with registration crosses at the corners ── */
+.ds-plate {
+  position: relative;
+  padding: 20px;
+  background: var(--hue-white, var(--grey-1));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue, var(--grey-4)) 30%, transparent);
+}
+
+.ds-cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  color: var(--hue-dark, var(--ink));
+  pointer-events: none;
+}
+
+.ds-cross::before,
+.ds-cross::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.ds-cross::before {
+  top: 0;
+  left: 6px;
+  width: 1px;
+  height: 13px;
+}
+
+.ds-cross::after {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.ds-cross--tl { top: -7px; left: -7px; }
+.ds-cross--tr { top: -7px; right: -7px; }
+.ds-cross--bl { bottom: -7px; left: -7px; }
+.ds-cross--br { bottom: -7px; right: -7px; }
+
+/* ── Section headers ── */
+/* Rule: title, meta and action on one line over a rule. */
+.ds-rule {
+  padding-block: 32px 0;
+}
+
+.ds-rule__row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--grey-3);
+}
+
+.ds-rule__title {
+  margin-right: 8px;
+}
+
+.ds-rule__action {
+  margin-left: auto;
+}
+
+/* Split: eyebrow + title on the left, aside text on the right. */
+.ds-split {
+  row-gap: 24px;
+  padding-block: 24px 40px;
+}
+
+.ds-split__main,
+.ds-split__aside {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.ds-split__main {
+  align-content: start;
+}
+
+.ds-split__aside {
+  align-content: end;
+  max-width: 460px;
+}
+
+/* Display: big ruled title with text and links underneath. */
+.ds-display {
+  row-gap: 20px;
+  padding-block: 40px;
+}
+
+.ds-display__title,
+.ds-display__foot {
+  grid-column: 1 / -1;
+}
+
+.ds-display__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 32px;
+}
+
+.ds-display__foot > p {
+  max-width: 560px;
+}
+
+.ds-display__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+@media (min-width: 801px) {
+  .ds-rule {
+    padding-block: 48px 0;
+  }
+  .ds-rule__row {
+    padding-bottom: 24px;
+  }
+  .ds-split {
+    padding-block: 32px 56px;
+  }
+  .ds-split__main {
+    grid-column: 1 / span 7;
+  }
+  .ds-split__aside {
+    grid-column: 9 / -1;
+    padding-left: 16px;
+    border-left: 1px solid var(--grey-2);
+  }
+  .ds-display {
+    padding-block: 56px 48px;
+  }
+  .ds-display__title,
+  .ds-display__foot {
+    grid-column: 1 / span 10;
+  }
+}
+
+/* ── Spacers between sections ── */
+.ds-spacer-xs {
+  height: 1px;
+  background: var(--grey-2);
+}
+
+.ds-spacer-s {
+  height: var(--space-s);
+}
+
+/* Stepped edge: white blocks biting into a dotted band. */
+.ds-steps {
+  position: relative;
+  height: var(--space-s);
+}
+
+.ds-steps__grid {
+  height: 100%;
+  align-items: start;
+  column-gap: 0;
+  padding-inline: 0;
+}
+
+.ds-steps__grid i {
+  display: block;
+  background: var(--paper);
+}
+
+.ds-steps__grid i:nth-child(1) { grid-column: 1 / span 2; height: 24px; }
+.ds-steps__grid i:nth-child(2) { grid-column: 3 / span 1; height: 12px; }
+.ds-steps__grid i:nth-child(3) { grid-column: 4 / span 1; height: 24px; margin-top: 12px; }
+.ds-steps__grid i:nth-child(4) { grid-column: 5 / span 1; width: 50%; height: 12px; margin-top: 24px; }
+
+@media (min-width: 801px) {
+  .ds-steps__grid i:nth-child(1) { grid-column: 1 / span 3; }
+  .ds-steps__grid i:nth-child(2) { grid-column: 4 / span 1; }
+  .ds-steps__grid i:nth-child(3) { grid-column: 5 / span 1; }
+  .ds-steps__grid i:nth-child(4) { grid-column: 6 / span 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn,
+  .ds-btn::before,
+  .ds-btn__arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,104 @@
+/* Recent finds: news-style rows with a coloured rail per document kind. */
+.lp-recent-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 24px;
+  padding: 20px 8px 20px 16px;
+  border-bottom: 1px solid var(--grey-2);
+  transition: background-color var(--dur-3) var(--ease-snap);
+}
+
+/* Coloured left rule in the row's hue; widens on hover. */
+.lp-recent-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: 0;
+  width: 3px;
+  background: var(--hue);
+  transition: width var(--dur-3) var(--ease-snap);
+}
+
+.lp-recent-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 3px;
+}
+
+.lp-recent-rail > * + *::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+.lp-recent-main {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.lp-recent-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.lp-recent-link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-color var(--dur-2) ease-out;
+}
+
+/* The title link covers the whole row, so the row is one click target. */
+.lp-recent-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.lp-recent-row:focus-within .lp-recent-link {
+  text-decoration-color: currentColor;
+}
+
+.lp-recent-row:focus-within::before {
+  width: 6px;
+}
+
+@media (hover: hover) {
+  .lp-recent-row:hover {
+    background: var(--hue-white);
+  }
+  .lp-recent-row:hover::before {
+    width: 6px;
+  }
+  .lp-recent-row:hover .lp-recent-link {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (min-width: 801px) {
+  .lp-recent-row {
+    grid-template-columns: 120px 1fr;
+  }
+  .lp-recent-rail {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .lp-recent-rail > * + *::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-recent-row,
+  .lp-recent-row::before,
+  .lp-recent-link {
+    transition: none;
+  }
+}

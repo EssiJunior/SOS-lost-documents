@@ -1,0 +1,21 @@
+{
+  "titleStrong": "Une pièce perdue ?",
+  "titleSoft": "Elle vous attend peut-être déjà.",
+  "intro": "Déclarez en quelques minutes une pièce d’identité perdue ou trouvée au Cameroun : CNI, passeport, permis, carte d’étudiant, acte d’état civil. Les déclarations sont rapprochées automatiquement, chaque correspondance est vérifiée par un agent avant la remise en main propre, et aucun numéro complet n’est jamais affiché publiquement.",
+  "ctaLost": "Déclarer une perte",
+  "ctaFound": "J’ai trouvé une pièce",
+  "illustration": {
+    "label": "Le parcours d’une pièce : déclaration de perte et déclaration de découverte, rapprochement automatique, vérification par un agent, puis restitution.",
+    "declare": { "title": "Déclarer", "side": "Pièce perdue" },
+    "find": { "title": "Retrouver", "side": "Pièce trouvée" },
+    "match": { "title": "Rapprocher", "side": "Nom · naissance · lieu", "lost": "Pertes", "found": "Trouvées", "score": "Score" },
+    "verify": { "title": "Vérifier", "side": "Contrôle agent" },
+    "return": { "title": "Restituer", "side": "En main propre" }
+  },
+  "ticker": {
+    "title": "Dernières pièces retrouvées",
+    "dots": "Choisir une annonce",
+    "dot": "Annonce {index} sur {total} : {title}",
+    "link": "Voir l’annonce"
+  }
+}

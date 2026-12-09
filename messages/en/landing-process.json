@@ -1,0 +1,85 @@
+{
+  "eyebrow": "How it works",
+  "titleStrong": "Five steps.",
+  "titleSoft": "From loss to return.",
+  "aside": "Every document follows the same path, from the first report to the hand-back. Pick a step to see what happens behind the scenes.",
+  "tablist": "Steps of the service",
+  "stepOf": "Step {current} of {total}",
+  "pause": "Pause",
+  "play": "Play",
+  "linksLabel": "Pages related to this step",
+  "links": {
+    "lost": "Report a loss",
+    "found": "Report a find",
+    "track": "Track a case",
+    "contact": "Contact us",
+    "about": "About us"
+  },
+  "steps": {
+    "declare": {
+      "name": "Declare",
+      "description": "You report the lost document: type, holder’s name, place and date. You get a case number.",
+      "demoTitle": "Loss report",
+      "demoState": "case opened",
+      "rows": {
+        "r1": { "key": "document", "value": "National identity card" },
+        "r2": { "key": "place", "value": "Mokolo market, Yaoundé" },
+        "r3": { "key": "case", "value": "#P-2291 created" }
+      },
+      "measureLabel": "Time to fill in",
+      "measureText": "About 3 minutes, no account needed"
+    },
+    "report": {
+      "name": "Report",
+      "description": "Whoever finds a document reports it online and says where they left it.",
+      "demoTitle": "Found report",
+      "demoState": "document received",
+      "rows": {
+        "r1": { "key": "found", "value": "ID card •••• 4521, near Mokolo market" },
+        "r2": { "key": "drop-off", "value": "2nd district police station" },
+        "r3": { "key": "photo", "value": "1 file, number masked" }
+      },
+      "measureLabel": "Data protected",
+      "measureText": "Numbers are never published in full"
+    },
+    "match": {
+      "name": "Match",
+      "description": "Our engine compares every find with the loss reports and flags likely matches.",
+      "demoTitle": "Automatic matching",
+      "demoState": "score 0.94",
+      "rows": {
+        "r1": { "key": "compare", "value": "ID card •••• 4521 ↔ report #P-2291" },
+        "r2": { "key": "score", "value": "0.94 — name, date of birth, place" },
+        "r3": { "key": "alert", "value": "agent notified" }
+      },
+      "measureLabel": "Detection time",
+      "measureText": "A few seconds after each new report"
+    },
+    "verify": {
+      "name": "Verify",
+      "description": "An agent checks the match and the holder’s identity before anything is handed over.",
+      "demoTitle": "Agent verification",
+      "demoState": "in progress",
+      "rows": {
+        "r1": { "key": "agent", "value": "case #P-2291 opened" },
+        "r2": { "key": "check", "value": "name and date of birth match" },
+        "r3": { "key": "status", "value": "match confirmed" }
+      },
+      "measureLabel": "Average time",
+      "measureText": "48 h"
+    },
+    "return": {
+      "name": "Return",
+      "description": "The holder is notified and collects the document at the drop-off point, with proof of identity.",
+      "demoTitle": "Hand-back",
+      "demoState": "closed",
+      "rows": {
+        "r1": { "key": "notice", "value": "holder notified, appointment set" },
+        "r2": { "key": "hand-back", "value": "proof checked, document returned" },
+        "r3": { "key": "case", "value": "#P-2291 closed" }
+      },
+      "measureLabel": "What to bring",
+      "measureText": "Proof of identity and your case number"
+    }
+  }
+}

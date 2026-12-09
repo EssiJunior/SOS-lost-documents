@@ -1,0 +1,49 @@
+{
+  "title": "Les chiffres du service",
+  "meta": "Mis à jour le {date} · données d’exemple",
+  "action": "En savoir plus",
+  "rows": {
+    "lost": {
+      "unit": "pièces",
+      "title": "Pièces déclarées perdues",
+      "description": "CNI, passeports, permis, cartes d’étudiant et actes d’état civil signalés par leurs propriétaires.",
+      "kind": "Déclarations",
+      "detail": "Depuis le lancement"
+    },
+    "found": {
+      "unit": "pièces",
+      "title": "Pièces retrouvées signalées",
+      "description": "Documents ramassés puis déclarés par des citoyens, des commerçants ou nos points partenaires.",
+      "kind": "Signalements",
+      "detail": "Depuis le lancement"
+    },
+    "matched": {
+      "unit": "dossiers",
+      "title": "Rapprochements confirmés",
+      "description": "Correspondances entre une perte et une trouvaille, vérifiées une à une par un agent.",
+      "kind": "Vérification",
+      "detail": "Contrôle humain"
+    },
+    "returned": {
+      "unit": "pièces",
+      "title": "Pièces restituées",
+      "description": "Documents rendus à leur propriétaire après vérification de son identité.",
+      "kind": "Restitutions",
+      "detail": "Depuis le lancement"
+    },
+    "delay": {
+      "unit": "heures",
+      "title": "Délai moyen de restitution",
+      "description": "Temps moyen entre la confirmation d’un rapprochement et la remise de la pièce.",
+      "kind": "Délai",
+      "detail": "30 derniers jours"
+    },
+    "partners": {
+      "unit": "points",
+      "title": "Points de dépôt partenaires",
+      "description": "Commissariats, mairies et commerces où déposer une pièce trouvée. Le vôtre peut nous rejoindre.",
+      "kind": "Réseau",
+      "detail": "Devenir partenaire"
+    }
+  }
+}

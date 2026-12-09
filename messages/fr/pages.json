@@ -1,0 +1,38 @@
+{
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Qui sommes-nous",
+    "metaTitle": "À propos",
+    "lead": "SOS-Pièces aide les personnes qui ont perdu une pièce d’identité à la retrouver, grâce aux déclarations de celles et ceux qui en ont trouvé une."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Nous écrire",
+    "metaTitle": "Contact",
+    "lead": "Une question sur une déclaration, une restitution ou le service ? Écrivez-nous, notre équipe vous répond."
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Déclarer / Rechercher",
+    "metaTitle": "Déclarer / Rechercher",
+    "lead": "Déclarez une pièce perdue ou retrouvée, ou suivez votre dossier avec sa référence. Chaque rapprochement est vérifié par notre équipe."
+  },
+  "legalNotice": {
+    "eyebrow": "Informations légales",
+    "title": "Mentions légales",
+    "metaTitle": "Mentions légales",
+    "lead": "Éditeur du site, hébergeur et coordonnées."
+  },
+  "privacy": {
+    "eyebrow": "Informations légales",
+    "title": "Politique de confidentialité",
+    "metaTitle": "Politique de confidentialité",
+    "lead": "Les données que nous collectons, pourquoi, combien de temps nous les gardons, et vos droits."
+  },
+  "login": {
+    "eyebrow": "Espace agents",
+    "title": "Espace administrateur",
+    "metaTitle": "Connexion administrateur",
+    "lead": "Réservé aux agents habilités. Les comptes sont créés par un super-administrateur."
+  }
+}

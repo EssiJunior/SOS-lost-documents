@@ -1,0 +1,423 @@
+/* Landing hero (Hero.tsx, HeroIllustration.tsx, HeroTicker.tsx).
+   Global stylesheet: every class and keyframe is prefixed lp-hero-. */
+
+/* ── Layout: mobile first (title, intro, illustration, ticker) ── */
+.lp-hero {
+  padding-block: 32px 24px;
+}
+
+.lp-hero-title-row {
+  padding-bottom: 32px;
+}
+
+.lp-hero-title > span {
+  display: block;
+}
+
+.lp-hero-stage {
+  row-gap: 12px;
+}
+
+.lp-hero-intro {
+  order: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  padding-block: 12px 8px;
+}
+
+.lp-hero-ctas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.lp-hero-canvas {
+  order: 2;
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--grey-1);
+}
+
+.lp-hero-ticker-slot {
+  order: 3;
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .lp-hero-canvas {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 801px) {
+  .lp-hero {
+    padding-block: 72px 24px;
+  }
+  .lp-hero-title-row {
+    padding-bottom: 48px;
+  }
+  .lp-hero-stage {
+    grid-template-rows: auto 1fr auto;
+    row-gap: 0;
+    min-height: clamp(600px, 46vw, 760px);
+  }
+  /* The illustration fills the whole stage; intro and ticker sit on top of it. */
+  .lp-hero-canvas {
+    order: 0;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+  }
+  .lp-hero-intro {
+    order: 0;
+    grid-area: 1 / 1 / auto / span 5;
+    z-index: 1;
+    padding: 0 24px 24px 0;
+    background: var(--paper);
+  }
+  .lp-hero-ticker-slot {
+    order: 0;
+    grid-area: 3 / 1 / auto / span 5;
+    z-index: 1;
+    align-self: end;
+    margin: 0 0 24px 24px;
+  }
+  .lp-hero-ticker {
+    max-width: 380px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .lp-hero-intro,
+  .lp-hero-ticker-slot {
+    grid-column: 1 / span 4;
+  }
+}
+
+/* ── Illustration ── */
+.lp-hero-scene {
+  /* Decorative colours (fixed hex is allowed here, with a dark override). */
+  --lp-hero-shade: #0b1422;
+  --lp-hero-white: #ffffff;
+  --lp-hero-wire: var(--ink);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+}
+
+[data-theme="dark"] .lp-hero-scene {
+  --lp-hero-shade: #000000;
+  --lp-hero-white: #eef3f9;
+  --lp-hero-wire: var(--grey-3);
+}
+
+.lp-hero-floor {
+  fill: var(--paper);
+}
+.lp-hero-grout {
+  fill: var(--grey-1);
+}
+.lp-hero-zone-out {
+  fill: var(--hue-white);
+}
+.lp-hero-zone-in {
+  fill: var(--hue-light);
+}
+.lp-hero-wire {
+  fill: var(--lp-hero-wire);
+}
+.lp-hero-seat {
+  fill: color-mix(in srgb, var(--lp-hero-shade) 14%, transparent);
+}
+
+.lp-hero-face-t {
+  fill: var(--hue);
+}
+.lp-hero-face-l {
+  fill: color-mix(in srgb, var(--hue) 84%, var(--lp-hero-shade));
+}
+.lp-hero-face-r {
+  fill: color-mix(in srgb, var(--hue) 64%, var(--lp-hero-shade));
+}
+
+/* Text on the blocks: the hue bases are light, so dark ink reads on them. */
+.lp-hero-ink {
+  fill: var(--on-signal);
+}
+.lp-hero-ink-light {
+  fill: var(--lp-hero-white);
+}
+.lp-hero-num,
+.lp-hero-mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lp-hero-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.lp-hero-card {
+  fill: var(--lp-hero-white);
+}
+.lp-hero-card-photo {
+  fill: color-mix(in srgb, var(--hue) 70%, var(--lp-hero-shade));
+}
+.lp-hero-card-line {
+  fill: color-mix(in srgb, var(--hue) 55%, var(--lp-hero-white));
+}
+.lp-hero-check {
+  fill: none;
+  stroke: var(--on-signal);
+  stroke-width: 7;
+  stroke-linecap: square;
+}
+
+.lp-hero-cell-off {
+  fill: color-mix(in srgb, var(--hue) 72%, var(--lp-hero-shade));
+}
+.lp-hero-cell {
+  fill: var(--hue);
+  opacity: 0.15;
+  animation: lp-hero-cell 6.4s linear infinite;
+  animation-delay: calc(var(--c) * 0.35s);
+}
+.lp-hero-cell--paper {
+  fill: var(--lp-hero-white);
+}
+
+@keyframes lp-hero-cell {
+  0% {
+    opacity: 0.15;
+  }
+  4%,
+  55% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.lp-hero-travel {
+  animation: lp-hero-travel 3.6s linear infinite;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+
+@keyframes lp-hero-travel {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+.lp-hero-pulse {
+  fill: var(--hue);
+  opacity: 0;
+  animation: lp-hero-pulse 8s linear infinite;
+  animation-delay: var(--t);
+}
+
+@keyframes lp-hero-pulse {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  6% {
+    opacity: 0.55;
+  }
+  14%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Ticker ── */
+.lp-hero-ticker {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--grey-2);
+}
+
+.lp-hero-ticker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 6px 4px 12px;
+  white-space: nowrap;
+}
+
+.lp-hero-dots {
+  display: flex;
+  align-items: center;
+}
+
+.lp-hero-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.lp-hero-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--grey-3);
+  transition: background-color var(--dur-2) var(--ease-snap);
+}
+
+@media (hover: hover) {
+  .lp-hero-dot:hover::before {
+    background: var(--grey-4);
+  }
+}
+
+.lp-hero-dot[aria-current="true"]::before {
+  background: var(--ink);
+}
+
+.lp-hero-timer {
+  height: 2px;
+  background: var(--grey-1);
+}
+
+.lp-hero-timer i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  animation: lp-hero-timer 7s linear forwards;
+}
+
+@keyframes lp-hero-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lp-hero-stack {
+  --lp-hero-shift: 8px;
+  display: grid;
+}
+
+.lp-hero-stack[data-back] {
+  --lp-hero-shift: -8px;
+}
+
+.lp-hero-item {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 12px;
+  visibility: hidden;
+}
+
+.lp-hero-item[data-state="active"] {
+  visibility: visible;
+}
+
+.lp-hero-stack[data-moved] .lp-hero-item[data-state="leaving"] {
+  animation: lp-hero-out 0.14s ease-in both;
+}
+
+.lp-hero-stack[data-moved] .lp-hero-item[data-state="active"] > * {
+  animation: lp-hero-in var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(0.12s + var(--line, 0) * 50ms);
+}
+
+.lp-hero-item > :nth-child(2) {
+  --line: 1;
+}
+.lp-hero-item > :nth-child(3) {
+  --line: 2;
+}
+
+@keyframes lp-hero-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(var(--lp-hero-shift) * -1));
+  }
+}
+
+@keyframes lp-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lp-hero-shift));
+  }
+}
+
+.lp-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.lp-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin-block: -7px;
+  padding-block: 7px;
+}
+
+.lp-hero-link svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ── Reduced motion: final states, no travel, no auto-advance ── */
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-cell {
+    opacity: 1;
+    animation: none;
+  }
+  .lp-hero-pulse {
+    animation: none;
+  }
+  .lp-hero-travel {
+    opacity: 1;
+    animation: none;
+    transform: translate(calc(var(--dx) * var(--f)), calc(var(--dy) * var(--f)));
+  }
+  /* No animationend, so the ticker never advances on its own. */
+  .lp-hero-timer i {
+    animation: none;
+    transform: scaleX(0);
+  }
+  .lp-hero-stack[data-moved] .lp-hero-item[data-state="leaving"],
+  .lp-hero-stack[data-moved] .lp-hero-item[data-state="active"] > * {
+    animation: none;
+  }
+}

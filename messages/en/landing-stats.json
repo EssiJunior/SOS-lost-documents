@@ -1,0 +1,49 @@
+{
+  "title": "The service in figures",
+  "meta": "Updated {date} · sample data",
+  "action": "Learn more",
+  "rows": {
+    "lost": {
+      "unit": "documents",
+      "title": "Documents reported lost",
+      "description": "ID cards, passports, driving licences, student cards and civil status records reported by their owners.",
+      "kind": "Reports",
+      "detail": "Since launch"
+    },
+    "found": {
+      "unit": "documents",
+      "title": "Found documents reported",
+      "description": "Documents picked up and reported by citizens, shopkeepers or our partner points.",
+      "kind": "Finds",
+      "detail": "Since launch"
+    },
+    "matched": {
+      "unit": "cases",
+      "title": "Confirmed matches",
+      "description": "Pairings between a loss and a find, each one checked by a staff member.",
+      "kind": "Verification",
+      "detail": "Human check"
+    },
+    "returned": {
+      "unit": "documents",
+      "title": "Documents returned",
+      "description": "Documents handed back to their owner after an identity check.",
+      "kind": "Returns",
+      "detail": "Since launch"
+    },
+    "delay": {
+      "unit": "hours",
+      "title": "Average time to return",
+      "description": "Average time between a confirmed match and the document being handed over.",
+      "kind": "Turnaround",
+      "detail": "Last 30 days"
+    },
+    "partners": {
+      "unit": "points",
+      "title": "Partner drop-off points",
+      "description": "Police stations, town halls and shops where a found document can be dropped off. Yours can join us.",
+      "kind": "Network",
+      "detail": "Become a partner"
+    }
+  }
+}

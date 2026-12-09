@@ -1,0 +1,16 @@
+{
+  "skip": "Skip to content",
+  "home": "SOS-Pièces, home",
+  "primaryNav": "Main navigation",
+  "nav": {
+    "services": "Report / Search",
+    "track": "Track my case",
+    "about": "About",
+    "contact": "Contact",
+    "agents": "Staff area"
+  },
+  "cta": "Report a loss",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "menu": "Menu"
+}

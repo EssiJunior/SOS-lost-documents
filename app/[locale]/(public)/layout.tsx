@@ -1,12 +1,17 @@
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteHeader } from "@/components/layout/header/SiteHeader";
 import { SiteFooter } from "@/components/layout/footer/SiteFooter";
 
-/** Shared shell for all public pages (landing, services, about, contact). */
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+/**
+ * Shared shell for all public pages. <main> is full-bleed: pages build their
+ * own bands with <Section> / layout-grid (components/ui/design).
+ */
+export default function PublicLayout({ children }: LayoutProps<"/[locale]">) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8">{children}</main>
+      <main id="main" className="flex w-full flex-1 flex-col">
+        {children}
+      </main>
       <SiteFooter />
     </>
   );

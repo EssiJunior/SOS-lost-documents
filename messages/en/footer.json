@@ -1,0 +1,51 @@
+{
+  "logoLabel": "SOS-Pièces Égarées",
+  "navigation": {
+    "title": "Navigation",
+    "home": "Home",
+    "services": "Report / Search",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "services": {
+    "title": "Services",
+    "lost": "Report a lost document",
+    "found": "Report a found document",
+    "track": "Track my case"
+  },
+  "help": {
+    "title": "Help",
+    "howItWorks": "How it works",
+    "faq": "Frequently asked questions",
+    "contact": "Contact us",
+    "agents": "Staff area"
+  },
+  "about": {
+    "mission": "Report a lost or found document: we match the reports to help everyone get their documents back.",
+    "newsletter": "Get our news and tips for keeping your documents safe. Sign up below."
+  },
+  "legal": {
+    "privacy": "Privacy policy",
+    "notice": "Legal notice"
+  },
+  "independent": "Independent service, not connected to official government records.",
+  "copyright": "© <year></year> {name} - All rights reserved",
+  "form": {
+    "nameLabel": "Full name",
+    "namePlaceholder": "Full name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Email",
+    "consent": "I agree to receive emails from SOS-Pièces and the <link>Privacy policy</link>.",
+    "submit": "Sign up",
+    "sending": "Sending…",
+    "confirmed": "Sign-up confirmed. Thank you!",
+    "thanks": "Thank you!",
+    "errors": {
+      "invalidName": "Enter your full name.",
+      "invalidEmail": "Enter a valid email address.",
+      "consent": "Tick the box to sign up.",
+      "early": "The form was sent too quickly. Please try again.",
+      "failed": "Something went wrong. Please try again."
+    }
+  }
+}

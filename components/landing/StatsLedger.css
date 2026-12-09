@@ -1,0 +1,136 @@
+/* Stats ledger (components/landing/StatsLedger.tsx): one row per figure,
+   hairline separators, whole row clickable. Prefix lp-stats-. */
+
+.lp-stats-ledger {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 0 24px;
+  list-style: none;
+}
+
+.lp-stats-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 12px 14px 8px;
+  border-bottom: 1px solid var(--grey-2);
+  transition: background-color var(--dur-3) var(--ease-snap);
+}
+
+.lp-stats-count {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-stats-main {
+  display: grid;
+  gap: 6px;
+  max-width: 620px;
+}
+
+.lp-stats-meta {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px 16px;
+}
+
+.lp-stats-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.lp-stats-kind i {
+  width: 6px;
+  height: 6px;
+  background: var(--hue-dark);
+}
+
+.lp-stats-arrow {
+  grid-area: 2 / 2;
+  width: 12px;
+  height: 12px;
+  color: var(--grey-4);
+  transition:
+    transform var(--dur-3) var(--ease-snap),
+    color var(--dur-3) var(--ease-snap);
+}
+
+.lp-stats-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--dur-2) ease-out;
+}
+
+/* The whole row is the link's hit area. */
+.lp-stats-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.lp-stats-link:focus-visible {
+  outline: none;
+}
+
+.lp-stats-link:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.lp-stats-row:focus-within .lp-stats-link {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .lp-stats-row:hover {
+    background: var(--hue-white);
+  }
+  .lp-stats-row:hover .lp-stats-link {
+    text-decoration-color: currentColor;
+  }
+  .lp-stats-row:hover .lp-stats-arrow {
+    color: var(--ink);
+    transform: translateX(4px);
+  }
+}
+
+@media (min-width: 801px) {
+  .lp-stats-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .lp-stats-count {
+    grid-column: 1 / span 2;
+  }
+  .lp-stats-main {
+    grid-column: 3 / span 6;
+  }
+  .lp-stats-meta {
+    display: grid;
+    grid-column: 9 / span 3;
+    justify-items: start;
+    gap: 8px;
+  }
+  .lp-stats-arrow {
+    grid-area: 1 / 12;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-stats-row,
+  .lp-stats-arrow {
+    transition: none;
+  }
+}

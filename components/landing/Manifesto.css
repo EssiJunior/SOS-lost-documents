@@ -1,0 +1,32 @@
+/* Manifesto: big paragraph revealed letter by letter on scroll (see ScrollReveal.tsx). */
+.lp-manifesto {
+  padding-block: 48px 64px;
+}
+
+@media (min-width: 801px) {
+  .lp-manifesto {
+    padding-block: 88px 112px;
+  }
+}
+
+.lp-manifesto-reveal {
+  --p: 0;
+  color: var(--ink);
+}
+
+/* Keep each word whole when the line wraps. */
+.lp-manifesto-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 0.3 until the progress reaches this letter, then ramps to 1 over --ramp letters. */
+.lp-manifesto-letter {
+  opacity: clamp(0.3, calc(0.3 + 0.7 * (var(--p) - var(--i)) / var(--ramp)), 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-manifesto-letter {
+    opacity: 1;
+  }
+}

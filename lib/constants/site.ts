@@ -28,3 +28,16 @@ export const SERVICE_TABS = [
   { id: "track", label: "Suivre mon dossier" },
 ] as const;
 export type ServiceTab = (typeof SERVICE_TABS)[number]["id"];
+
+/**
+ * Public header links. Labels are translation keys in messages/<locale>/header.json
+ * (header.nav.<key>); hrefs are locale-free (the i18n Link adds the prefix).
+ */
+export const HEADER_NAV = [
+  { key: "services", href: "/services" },
+  { key: "track", href: "/services?tab=track" },
+  { key: "about", href: "/about" },
+  { key: "contact", href: "/contact" },
+  { key: "agents", href: "/login" },
+] as const;
+export type HeaderNavKey = (typeof HEADER_NAV)[number]["key"];

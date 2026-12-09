@@ -1,6 +1,8 @@
 "use server";
 
-export type NewsletterResult = { ok: true } | { ok: false; error: "invalid-name" | "invalid-email" | "consent" | "failed" };
+/** Error codes only: the form translates them (footer.form.errors). */
+export type NewsletterError = "invalid-name" | "invalid-email" | "consent" | "failed";
+export type NewsletterResult = { ok: true } | { ok: false; error: NewsletterError };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

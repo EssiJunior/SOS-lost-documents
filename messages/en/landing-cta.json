@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Stay in the loop",
+  "titleLine1": "Report it in 3 minutes.",
+  "titleLine2": "We handle the rest.",
+  "body": "Describe the document you lost or found. We match the reports, verify the holder’s identity and arrange a safe return.",
+  "lostCta": "Report a loss",
+  "foundCta": "I found a document",
+  "tagContext": "Latest document found",
+  "board": {
+    "plateLeft": "Reports",
+    "plateRight": "Latest notices",
+    "kinds": {
+      "cni": "ID card",
+      "passport": "Passport",
+      "license": "Licence",
+      "student": "Student",
+      "civil": "Civil",
+      "other": "Other"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "eyebrow": "Comment ça marche",
+  "titleStrong": "Cinq étapes.",
+  "titleSoft": "De la perte à la restitution.",
+  "aside": "Chaque pièce suit le même parcours, du premier signalement à la remise en main propre. Choisissez une étape pour voir ce qui se passe en coulisses.",
+  "tablist": "Étapes du service",
+  "stepOf": "Étape {current} sur {total}",
+  "pause": "Pause",
+  "play": "Lecture",
+  "linksLabel": "Pages liées à cette étape",
+  "links": {
+    "lost": "Déclarer une perte",
+    "found": "Signaler une trouvaille",
+    "track": "Suivre un dossier",
+    "contact": "Nous contacter",
+    "about": "Qui sommes-nous"
+  },
+  "steps": {
+    "declare": {
+      "name": "Déclarer",
+      "description": "Vous signalez la pièce perdue : type, nom du titulaire, lieu et date. Un numéro de dossier vous est remis.",
+      "demoTitle": "Déclaration de perte",
+      "demoState": "dossier ouvert",
+      "rows": {
+        "r1": { "key": "pièce", "value": "Carte nationale d’identité" },
+        "r2": { "key": "lieu", "value": "Marché Mokolo, Yaoundé" },
+        "r3": { "key": "dossier", "value": "#P-2291 créé" }
+      },
+      "measureLabel": "Temps de saisie",
+      "measureText": "Environ 3 minutes, sans créer de compte"
+    },
+    "report": {
+      "name": "Signaler",
+      "description": "La personne qui trouve une pièce la déclare en ligne et indique où elle l’a déposée.",
+      "demoTitle": "Signalement de trouvaille",
+      "demoState": "pièce reçue",
+      "rows": {
+        "r1": { "key": "trouvé", "value": "CNI •••• 4521, près du marché Mokolo" },
+        "r2": { "key": "dépôt", "value": "Commissariat du 2e arrondissement" },
+        "r3": { "key": "photo", "value": "1 fichier, numéro masqué" }
+      },
+      "measureLabel": "Données protégées",
+      "measureText": "Les numéros ne sont jamais publiés en entier"
+    },
+    "match": {
+      "name": "Rapprocher",
+      "description": "Notre moteur compare chaque trouvaille aux déclarations de perte et repère les correspondances probables.",
+      "demoTitle": "Rapprochement automatique",
+      "demoState": "score 0,94",
+      "rows": {
+        "r1": { "key": "compare", "value": "CNI •••• 4521 ↔ déclaration #P-2291" },
+        "r2": { "key": "score", "value": "0,94 — nom, date de naissance, lieu" },
+        "r3": { "key": "alerte", "value": "agent notifié" }
+      },
+      "measureLabel": "Délai de détection",
+      "measureText": "Quelques secondes après chaque nouveau signalement"
+    },
+    "verify": {
+      "name": "Vérifier",
+      "description": "Un agent contrôle la correspondance et l’identité du titulaire avant toute remise.",
+      "demoTitle": "Vérification par un agent",
+      "demoState": "en cours",
+      "rows": {
+        "r1": { "key": "agent", "value": "dossier #P-2291 ouvert" },
+        "r2": { "key": "contrôle", "value": "nom et date de naissance conformes" },
+        "r3": { "key": "statut", "value": "correspondance confirmée" }
+      },
+      "measureLabel": "Délai moyen",
+      "measureText": "48 h"
+    },
+    "return": {
+      "name": "Restituer",
+      "description": "Le titulaire est prévenu et récupère sa pièce au point de dépôt, sur présentation d’un justificatif.",
+      "demoTitle": "Restitution",
+      "demoState": "clôturé",
+      "rows": {
+        "r1": { "key": "avis", "value": "titulaire prévenu, rendez-vous fixé" },
+        "r2": { "key": "remise", "value": "justificatif vérifié, pièce remise" },
+        "r3": { "key": "dossier", "value": "#P-2291 clôturé" }
+      },
+      "measureLabel": "À apporter",
+      "measureText": "Un justificatif d’identité et votre numéro de dossier"
+    }
+  }
+}

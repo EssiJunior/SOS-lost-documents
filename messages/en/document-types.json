@@ -1,0 +1,8 @@
+{
+  "cni": "National ID",
+  "passport": "Passport",
+  "license": "Licence",
+  "student": "Student card",
+  "civil": "Civil record",
+  "other": "Other"
+}

@@ -1,0 +1,21 @@
+{
+  "eyebrow": "Restez informé",
+  "titleLine1": "Déclarez en 3 minutes.",
+  "titleLine2": "On s’occupe du reste.",
+  "body": "Décrivez la pièce perdue ou trouvée. Nous rapprochons les déclarations, vérifions l’identité du titulaire et organisons la restitution en toute sécurité.",
+  "lostCta": "Déclarer une perte",
+  "foundCta": "J’ai trouvé une pièce",
+  "tagContext": "Dernière pièce retrouvée",
+  "board": {
+    "plateLeft": "Déclarations",
+    "plateRight": "Dernières annonces",
+    "kinds": {
+      "cni": "CNI",
+      "passport": "Passeport",
+      "license": "Permis",
+      "student": "Étudiant",
+      "civil": "Acte",
+      "other": "Autre"
+    }
+  }
+}

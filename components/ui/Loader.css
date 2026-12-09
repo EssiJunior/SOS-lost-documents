@@ -18,13 +18,11 @@
   height: 6em;
 }
 
-@media (prefers-color-scheme: dark) {
-  .sos-loader {
-    --ring-a: #7fb3e0;
-    --ring-b: #86c9a7;
-    --ring-c: #4f9fd6;
-    --ring-d: var(--tint);
-  }
+[data-theme="dark"] .sos-loader {
+  --ring-a: #7fb3e0;
+  --ring-b: #86c9a7;
+  --ring-c: #4f9fd6;
+  --ring-d: var(--tint);
 }
 
 .sos-loader__ring {

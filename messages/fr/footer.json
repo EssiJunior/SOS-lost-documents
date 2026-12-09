@@ -1,0 +1,51 @@
+{
+  "logoLabel": "SOS-Pièces Égarées",
+  "navigation": {
+    "title": "Navigation",
+    "home": "Accueil",
+    "services": "Déclarer / Rechercher",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "services": {
+    "title": "Services",
+    "lost": "Déclarer une perte",
+    "found": "Déclarer une pièce retrouvée",
+    "track": "Suivre mon dossier"
+  },
+  "help": {
+    "title": "Aide",
+    "howItWorks": "Comment ça marche",
+    "faq": "Questions fréquentes",
+    "contact": "Nous contacter",
+    "agents": "Espace agents"
+  },
+  "about": {
+    "mission": "Déclarez une pièce perdue ou retrouvée : nous rapprochons les déclarations pour aider chacun à récupérer ses documents.",
+    "newsletter": "Recevez nos actualités et nos conseils pour protéger vos documents. Inscrivez-vous ci-dessous."
+  },
+  "legal": {
+    "privacy": "Politique de confidentialité",
+    "notice": "Mentions légales"
+  },
+  "independent": "Service indépendant, non connecté aux fichiers officiels de l’État.",
+  "copyright": "© <year></year> {name} - Tous droits réservés",
+  "form": {
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "Nom complet",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Email",
+    "consent": "J’accepte de recevoir des emails de SOS-Pièces et la <link>Politique de confidentialité</link>.",
+    "submit": "S’inscrire",
+    "sending": "Envoi…",
+    "confirmed": "Inscription confirmée. Merci !",
+    "thanks": "Merci !",
+    "errors": {
+      "invalidName": "Indiquez votre nom complet.",
+      "invalidEmail": "Indiquez une adresse email valide.",
+      "consent": "Cochez la case pour vous inscrire.",
+      "early": "Formulaire envoyé trop vite. Veuillez réessayer.",
+      "failed": "Une erreur est survenue. Veuillez réessayer."
+    }
+  }
+}

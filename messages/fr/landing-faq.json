@@ -1,0 +1,55 @@
+{
+  "title": "Les bonnes questions, avant de vous déplacer.",
+  "text": "Ce qu’il faut savoir pour déclarer une perte, signaler une pièce trouvée et la récupérer en toute sécurité, sans frais et sans détour.",
+  "actions": {
+    "declare": "Déclarer une perte",
+    "contact": "Nous écrire"
+  },
+  "featured": {
+    "badge": "Guide",
+    "number": "01",
+    "kicker": "Perte de CNI",
+    "legend": {
+      "done": "Étapes faites",
+      "here": "Vous êtes ici",
+      "todo": "Restantes"
+    },
+    "title": "Perdu votre CNI ? Les 4 démarches dans l’ordre",
+    "summary": "Déclarez la perte ici, faites établir une déclaration de perte au commissariat, suivez les rapprochements, puis récupérez votre carte ou lancez son renouvellement. L’ordre qui vous fait gagner le plus de temps.",
+    "readTime": "4 min de lecture",
+    "category": "Perte de pièce"
+  },
+  "listLabel": "Questions fréquentes",
+  "items": {
+    "cost": {
+      "question": "Combien coûte le service ?",
+      "answer": "Rien. Déclarer une perte, signaler une pièce trouvée, suivre votre dossier et récupérer votre pièce sont entièrement gratuits. Personne ne doit vous demander d’argent en notre nom : si cela arrive, écrivez-nous.",
+      "kind": "Tarifs",
+      "readTime": "20 s de lecture"
+    },
+    "documents": {
+      "question": "Quels documents puis-je déclarer ?",
+      "answer": "Les pièces officielles les plus courantes : carte nationale d’identité (CNI), passeport, permis de conduire, carte d’étudiant et actes d’état civil (naissance, mariage, décès). Pour un autre document, choisissez « Autre » et décrivez-le.",
+      "kind": "Documents",
+      "readTime": "30 s de lecture"
+    },
+    "privacy": {
+      "question": "Comment protégez-vous mes données ?",
+      "answer": "Les numéros de vos pièces ne sont jamais affichés en entier : seuls quelques caractères restent visibles, le reste est masqué. Chaque rapprochement est vérifié par un agent avant toute mise en relation, et vos coordonnées ne sont ni publiées ni revendues.",
+      "kind": "Confidentialité",
+      "readTime": "40 s de lecture"
+    },
+    "found": {
+      "question": "J’ai trouvé une pièce, que dois-je faire ?",
+      "answer": "Déclarez-la sur la page Services, rubrique « pièce retrouvée » : type de document, lieu et date de la trouvaille. Gardez-la en lieu sûr ou déposez-la dans un point partenaire. Nous vous recontactons dès qu’un propriétaire correspond.",
+      "kind": "Pièce trouvée",
+      "readTime": "40 s de lecture"
+    },
+    "retrieve": {
+      "question": "Comment récupérer ma pièce ?",
+      "answer": "Dès qu’une correspondance est confirmée, nous vous prévenons. Vous prouvez ensuite que la pièce est bien la vôtre (vérification d’identité par un agent), puis vous la retirez au point de restitution indiqué, aux horaires convenus.",
+      "kind": "Restitution",
+      "readTime": "30 s de lecture"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "titleStrong": "Lost a document?",
+  "titleSoft": "It may already be waiting for you.",
+  "intro": "Report an identity document lost or found in Cameroon in a few minutes: national ID card, passport, driving licence, student card, civil status record. Reports are matched automatically, every match is checked by an agent before the document is handed back in person, and full document numbers are never shown publicly.",
+  "ctaLost": "Report a loss",
+  "ctaFound": "I found a document",
+  "illustration": {
+    "label": "How a document finds its way home: a loss report and a found report, automatic matching, a check by an agent, then the hand-back.",
+    "declare": { "title": "Report", "side": "Lost document" },
+    "find": { "title": "Find", "side": "Found document" },
+    "match": { "title": "Match", "side": "Name · birth · place", "lost": "Lost", "found": "Found", "score": "Score" },
+    "verify": { "title": "Verify", "side": "Agent check" },
+    "return": { "title": "Return", "side": "Handed back" }
+  },
+  "ticker": {
+    "title": "Latest documents found",
+    "dots": "Choose a listing",
+    "dot": "Listing {index} of {total}: {title}",
+    "link": "View listing"
+  }
+}
