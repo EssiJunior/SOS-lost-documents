@@ -20,13 +20,14 @@
   white-space: nowrap;
 }
 
-/* 0.3 until the progress reaches this letter, then ramps to 1 over --ramp letters. */
-.lp-manifesto-letter {
+/* 0.3 until the progress reaches this letter, then ramps to 1 over --ramp letters.
+   Only once ScrollReveal has started (data-ready); before that, full ink. */
+.lp-manifesto-reveal[data-ready] .lp-manifesto-letter {
   opacity: clamp(0.3, calc(0.3 + 0.7 * (var(--p) - var(--i)) / var(--ramp)), 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-manifesto-letter {
+  .lp-manifesto-reveal[data-ready] .lp-manifesto-letter {
     opacity: 1;
   }
 }

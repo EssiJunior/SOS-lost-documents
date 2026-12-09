@@ -77,7 +77,7 @@ function Block({ hue, num, title, side, top, right, lightSide, ...box }: BlockPr
         <text className="lp-hero-num" x="14" y="22">
           {num}
         </text>
-        <text className="lp-hero-title" x="14" y="46">
+        <text className="lp-hero-block-title" x="14" y="46">
           {title}
         </text>
         {top}
@@ -170,7 +170,7 @@ const FLOOR = `matrix(${r3(C * G)} ${S * G} ${r3(-C * G)} ${S * G} 0 0)`;
 export function HeroIllustration({ labels }: { labels: HeroIllustrationLabels }) {
   const m = labels.match;
   return (
-    <svg className="lp-hero-scene" viewBox="-560 150 1500 660" preserveAspectRatio="xMaxYMid meet" role="img" aria-label={labels.label}>
+    <svg className="lp-hero-scene" viewBox="-490 120 1260 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label={labels.label}>
       <defs>
         <pattern id="lp-hero-grout" patternUnits="userSpaceOnUse" width="1" height="1">
           <rect className="lp-hero-grout" width="1" height="0.05" />

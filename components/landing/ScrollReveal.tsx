@@ -27,6 +27,8 @@ export function ScrollReveal({ text, className }: ScrollRevealProps) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Letters only dim once the script runs: without JS the text stays fully legible.
+    el.dataset.ready = "";
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.style.setProperty("--p", String(total + RAMP));
       return;

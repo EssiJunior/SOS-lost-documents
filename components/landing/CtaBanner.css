@@ -65,8 +65,9 @@
     padding-block: 96px;
   }
 
+  /* No pull-up under the title: Chonburi's wide title would collide with the board. */
   .lp-cta-visual {
-    margin-top: max(-88px, -8vw);
+    margin-top: 24px;
   }
 
   .lp-cta-tag {
@@ -76,12 +77,6 @@
   .lp-cta-scene {
     width: 92%;
     max-width: 760px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .lp-cta-visual {
-    margin-top: -104px;
   }
 }
 

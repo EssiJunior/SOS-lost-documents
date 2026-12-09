@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chonburi, Domine, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -9,9 +9,16 @@ import { ThemeProvider, ThemeScript } from "@/components/ui/theme";
 import "../globals.css";
 import "@/components/ui/design/design.css";
 
-/** Display and body text. */
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+/** Titles (h1–h6, t-display, t-h*). Chonburi only exists in 400. */
+const chonburi = Chonburi({
+  variable: "--font-chonburi",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+/** Body text (variable font, 400–700). */
+const domine = Domine({
+  variable: "--font-domine",
   subsets: ["latin"],
 });
 
@@ -40,7 +47,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
 
   return (
     // data-theme is set before paint by ThemeScript, so React must not complain about it.
-    <html lang={locale} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full`}>
+    <html lang={locale} suppressHydrationWarning className={`${chonburi.variable} ${domine.variable} ${geistMono.variable} h-full`}>
       <head>
         <ThemeScript />
       </head>
