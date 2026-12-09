@@ -6,8 +6,15 @@
 
 :root {
   /* ── Colors ──────────────────────────────────────── */
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette from the owner's HTML prototype (SOS_PIECES_demo_enrichie.html). */
+  --background: #f3f6fa; /* page */
+  --foreground: #1e293b; /* body text */
+  --primary: #123d70; /* navy: header, buttons, headings */
+  --secondary: #1e6091; /* blue: accents, links, notes border */
+  --tint: #eef5fb; /* pale blue: notes, highlighted panels */
+  --success: #176b45; /* green: confirmations */
+  --muted: #5d6875; /* grey: secondary text */
+  --border: #cbd5e1; /* inputs and separators */
 
   /* ── Type scale ──────────────────────────────────── */
   /* Headings use Arvo, which only has 400 and 700, so heading weights are one
@@ -60,8 +67,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Not in the prototype (light only): derived navy-based dark theme. */
+    --background: #0b1422;
+    --foreground: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
   }
 }
 
@@ -72,12 +82,16 @@
   --color-foreground: var(--foreground);
 
   /* ── Brand colors ───────────────────────────────── */
-  /* Usable as bg-primary, text-secondary, border-primary, etc.
-     Text contrast: primary is too light for body text on white (3.9:1) but fine
-     on the dark background (5.1:1); secondary is the reverse (7.1:1 on white,
-     2.8:1 on dark). For text, pair them as "text-secondary dark:text-primary". */
-  --color-primary: #eb4245;
-  --color-secondary: #a32e19;
+  /* Usable as bg-primary, text-secondary, border-border, bg-tint, etc.
+     Text contrast: primary (11:1) and secondary (6.6:1) are fine on light
+     backgrounds but too dark on the dark theme, so pair heading/link text as
+     "text-primary dark:text-tint". */
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tint: var(--tint);
+  --color-success: var(--success);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
 
   --font-heading: var(--font-arvo), Georgia, serif;
   --font-sans: var(--font-lato), Arial, Helvetica, sans-serif;
@@ -153,18 +167,19 @@
    border and a sheen, floating over soft brand-coloured lights (the
    "aurora" behind the stack). Glass is only visible when something sits
    behind it; the aurora makes sure it always has colour to blur, even on
-   a plain page. Change --glass-glow-* to change the colour of the light. */
+   a plain page. Change --glass-glow-* to change the colour of the light.
+   Colours follow the app palette: blue, sky and the prototype's soft green. */
 :root {
   --glass-fill: rgb(255 255 255 / 0.24);
   --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.12) 55%, rgb(255 255 255 / 0.04) 100%);
   --glass-border: rgb(255 255 255 / 0.65);
   --glass-hi: rgb(255 255 255 / 0.95);
   --glass-lo: rgb(255 255 255 / 0.35);
-  --glass-shadow: 0 10px 30px rgb(60 20 20 / 0.14);
+  --glass-shadow: 0 10px 30px rgb(18 61 112 / 0.14);
   --glass-text: #000;
-  --glass-glow-1: rgb(235 66 69 / 0.75); /* primary */
-  --glass-glow-2: rgb(255 159 122 / 0.8); /* coral */
-  --glass-glow-3: rgb(255 205 120 / 0.7); /* warm amber */
+  --glass-glow-1: rgb(30 96 145 / 0.6); /* secondary blue */
+  --glass-glow-2: rgb(110 170 230 / 0.7); /* sky */
+  --glass-glow-3: rgb(134 201 167 / 0.7); /* soft green (#86c9a7) */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -176,9 +191,9 @@
     --glass-lo: rgb(255 255 255 / 0.08);
     --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
     --glass-text: #fff;
-    --glass-glow-1: rgb(235 66 69 / 0.55);
-    --glass-glow-2: rgb(163 46 25 / 0.7);
-    --glass-glow-3: rgb(255 140 90 / 0.35);
+    --glass-glow-1: rgb(30 96 145 / 0.65);
+    --glass-glow-2: rgb(18 61 112 / 0.85);
+    --glass-glow-3: rgb(23 107 69 / 0.5);
   }
 }
 

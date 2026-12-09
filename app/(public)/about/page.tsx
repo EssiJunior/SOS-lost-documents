@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "À propos" };
 export default function AboutPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">À propos</h1>
+      <h1 className="text-primary dark:text-tint">À propos</h1>
       <Placeholder name="Mission & vision" />
       <Placeholder name="Le problème : pièces perdues, démarches longues" />
       <Placeholder name="Équipe" />

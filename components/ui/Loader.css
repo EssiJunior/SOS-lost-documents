@@ -1,0 +1,238 @@
+/*
+ * From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/young-goat-78
+ * MIT License, Copyright (c) Nawsome
+ *
+ * Adapted: class and keyframe names prefixed with "sos-loader" so they cannot
+ * collide (the Tailwind rule in next.config.ts processes every .css file as
+ * global CSS, so CSS modules are not scoped here). Ring colours come from the
+ * app palette (see app/globals.css), with lighter rings in dark mode.
+ */
+
+.sos-loader {
+  --ring-a: var(--primary); /* navy  #123d70 */
+  --ring-b: var(--success); /* green #176b45 */
+  --ring-c: var(--secondary); /* blue  #1e6091 */
+  --ring-d: #86c9a7; /* soft green from the prototype's success panel */
+
+  width: 6em;
+  height: 6em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sos-loader {
+    --ring-a: #7fb3e0;
+    --ring-b: #86c9a7;
+    --ring-c: #4f9fd6;
+    --ring-d: var(--tint);
+  }
+}
+
+.sos-loader__ring {
+  animation: sos-loader-ring-a 2s linear infinite;
+}
+
+.sos-loader__ring--a {
+  stroke: var(--ring-a);
+}
+
+.sos-loader__ring--b {
+  animation-name: sos-loader-ring-b;
+  stroke: var(--ring-b);
+}
+
+.sos-loader__ring--c {
+  animation-name: sos-loader-ring-c;
+  stroke: var(--ring-c);
+}
+
+.sos-loader__ring--d {
+  animation-name: sos-loader-ring-d;
+  stroke: var(--ring-d);
+}
+
+@keyframes sos-loader-ring-a {
+  from,
+  4% {
+    stroke-dasharray: 0 660;
+    stroke-width: 20;
+    stroke-dashoffset: -330;
+  }
+
+  12% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -335;
+  }
+
+  32% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -595;
+  }
+
+  40%,
+  54% {
+    stroke-dasharray: 0 660;
+    stroke-width: 20;
+    stroke-dashoffset: -660;
+  }
+
+  62% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -665;
+  }
+
+  82% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -925;
+  }
+
+  90%,
+  to {
+    stroke-dasharray: 0 660;
+    stroke-width: 20;
+    stroke-dashoffset: -990;
+  }
+}
+
+@keyframes sos-loader-ring-b {
+  from,
+  12% {
+    stroke-dasharray: 0 220;
+    stroke-width: 20;
+    stroke-dashoffset: -110;
+  }
+
+  20% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -115;
+  }
+
+  40% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -195;
+  }
+
+  48%,
+  62% {
+    stroke-dasharray: 0 220;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  70% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  90% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -305;
+  }
+
+  98%,
+  to {
+    stroke-dasharray: 0 220;
+    stroke-width: 20;
+    stroke-dashoffset: -330;
+  }
+}
+
+@keyframes sos-loader-ring-c {
+  from {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: 0;
+  }
+
+  8% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -5;
+  }
+
+  28% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -175;
+  }
+
+  36%,
+  58% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  66% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  86% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -395;
+  }
+
+  94%,
+  to {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -440;
+  }
+}
+
+@keyframes sos-loader-ring-d {
+  from,
+  8% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: 0;
+  }
+
+  16% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -5;
+  }
+
+  36% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -175;
+  }
+
+  44%,
+  50% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  58% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  78% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -395;
+  }
+
+  86%,
+  to {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -440;
+  }
+}

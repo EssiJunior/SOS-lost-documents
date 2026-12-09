@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Messages" };
 export default function MessagesPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">Messages</h1>
+      <h1 className="text-primary dark:text-tint">Messages</h1>
       <MessagesTable />
     </>
   );

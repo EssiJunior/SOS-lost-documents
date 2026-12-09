@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Connexion administrateur" };
 export default function LoginPage() {
   return (
     <>
-      <h1 className="mb-4 text-secondary dark:text-primary">Espace administrateur</h1>
+      <h1 className="mb-4 text-primary dark:text-tint">Espace administrateur</h1>
       <LoginForm />
     </>
   );

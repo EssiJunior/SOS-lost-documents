@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">Contact</h1>
+      <h1 className="text-primary dark:text-tint">Contact</h1>
       <div className="grid gap-6 md:grid-cols-2">
         <ContactForm />
         <ContactInfo />

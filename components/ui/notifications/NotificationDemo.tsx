@@ -24,7 +24,7 @@ export function NotificationDemo() {
   };
 
   const btn =
-    "rounded-full border border-neutral-300 px-4 py-2 text-sm font-bold hover:border-primary hover:text-secondary dark:border-neutral-700 dark:hover:text-primary";
+    "rounded-full border border-border px-4 py-2 text-sm font-bold hover:border-primary hover:text-primary dark:hover:text-tint";
 
   return (
     <div className="flex flex-wrap gap-2">

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Utilisateurs" };
 export default function UsersPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">Utilisateurs</h1>
+      <h1 className="text-primary dark:text-tint">Utilisateurs</h1>
       <UsersTable />
     </>
   );

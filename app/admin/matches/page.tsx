@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Rapprochements" };
 export default function MatchesPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">Rapprochements</h1>
+      <h1 className="text-primary dark:text-tint">Rapprochements</h1>
       <MatchCard />
     </>
   );

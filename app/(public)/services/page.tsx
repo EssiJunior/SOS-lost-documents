@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Déclarer / Rechercher" };
 export default function ServicesPage() {
   return (
     <>
-      <h1 className="text-secondary dark:text-primary">Déclarer / Rechercher</h1>
+      <h1 className="text-primary dark:text-tint">Déclarer / Rechercher</h1>
       <ServiceTabs />
       <PrivacyNotice />
       <LostDeclarationForm />
