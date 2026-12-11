@@ -267,6 +267,10 @@
   }
 
   body {
+    /* Safety net: nothing may widen the page and let phones pan sideways.
+       clip (not hidden) keeps the sticky header working. Components still
+       fix their own overflow: this only hides what slips through. */
+    overflow-x: clip;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
