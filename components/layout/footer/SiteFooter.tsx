@@ -62,6 +62,7 @@ function LinkColumn({ id, title, links }: { id: string; title: string; links: re
  * (navigation, services, help, about + sign-up form) and a legal bar.
  * Design reproduced from sonywalkman.aiziza.com, with this app's colours and content.
  */
+
 export function SiteFooter() {
   const t = useTranslations("footer");
   const brand = useTranslations("common")("brandFull");
@@ -71,7 +72,7 @@ export function SiteFooter() {
   const helpLinks = HELP_LINKS.map((l) => ({ href: l.href, label: t(`help.${l.key}`) }));
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer bg-[#6CB6F5]!">
       <FooterShutter />
       <div className="site-footer__body">
         <FooterLogo />
